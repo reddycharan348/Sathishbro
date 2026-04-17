@@ -74,7 +74,7 @@ export function TestimonialsSection() {
               whileHover={{ y: -8, rotate: 1 }}
               className="relative group"
             >
-              <div className="bg-slate-900/50 backdrop-blur-sm border border-slate-800 rounded-2xl p-6 hover:border-blue-500/50 transition-all h-full">
+              <div className="bg-card-bg backdrop-blur-sm border border-card-border rounded-2xl p-6 hover:border-blue-500/50 transition-all h-full">
                 {/* Quote icon */}
                 <div className="absolute top-4 right-4 text-blue-600/20">
                   <Quote className="w-12 h-12" />
@@ -88,16 +88,16 @@ export function TestimonialsSection() {
                 </div>
 
                 {/* Content */}
-                <p className="text-slate-300 text-sm mb-6 relative z-10 leading-relaxed">
+                <p className="text-text-secondary text-sm mb-6 relative z-10 leading-relaxed">
                   "{testimonial.content}"
                 </p>
 
                 {/* Profile */}
-                <div className="flex items-center gap-3 pt-4 border-t border-slate-800">
+                <div className="flex items-center gap-3 pt-4 border-t border-card-border">
                   <div className="text-4xl">{testimonial.image}</div>
                   <div>
                     <h4 className="text-white">{testimonial.name}</h4>
-                    <p className="text-xs text-slate-400">{testimonial.role}</p>
+                    <p className="text-xs text-text-muted">{testimonial.role}</p>
                     <span className="text-xs text-blue-400">{testimonial.branch}</span>
                   </div>
                 </div>

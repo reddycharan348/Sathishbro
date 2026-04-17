@@ -49,10 +49,10 @@ export function MentorshipSection() {
           <div className="inline-block px-4 py-2 bg-orange-500/10 border border-orange-500/20 text-orange-400 rounded-full text-sm mb-4">
             Mentorship & Community
           </div>
-          <h2 className="text-3xl sm:text-4xl text-white mb-4">
+          <h2 className="text-3xl sm:text-4xl text-heading mb-4">
             Learn Together, Grow Together
           </h2>
-          <p className="text-lg text-slate-400 max-w-2xl mx-auto">
+          <p className="text-lg text-text-muted max-w-2xl mx-auto">
             Join a vibrant community of engineering students and mentors.
             Get guidance, share knowledge, and build lasting connections.
           </p>
@@ -67,13 +67,13 @@ export function MentorshipSection() {
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ delay: index * 0.1 }}
               viewport={{ once: true }}
-              className="bg-slate-800/50 backdrop-blur-sm border border-slate-700/50 rounded-2xl p-6 hover:shadow-2xl hover:border-orange-500/50 transition-all group"
+              className="bg-surface backdrop-blur-sm border border-surface-border rounded-2xl p-6 hover:shadow-2xl hover:border-orange-500/50 transition-all group"
             >
               <div className={`inline-flex p-3 rounded-xl bg-gradient-to-br ${feature.color} mb-4 group-hover:scale-110 transition-transform shadow-lg`}>
                 <feature.icon className="w-6 h-6 text-white" />
               </div>
-              <h3 className="text-lg text-white mb-2">{feature.title}</h3>
-              <p className="text-sm text-slate-400">{feature.description}</p>
+              <h3 className="text-lg text-heading mb-2">{feature.title}</h3>
+              <p className="text-sm text-text-muted">{feature.description}</p>
             </motion.div>
           ))}
         </div>
@@ -87,20 +87,20 @@ export function MentorshipSection() {
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ delay: index * 0.1 }}
               viewport={{ once: true }}
-              className="bg-slate-800/50 backdrop-blur-sm border border-slate-700/50 rounded-2xl p-6 hover:shadow-2xl hover:border-orange-500/50 transition-all group"
+              className="bg-surface backdrop-blur-sm border border-surface-border rounded-2xl p-6 hover:shadow-2xl hover:border-orange-500/50 transition-all group"
             >
               <div className={`inline-flex p-3 rounded-xl bg-gradient-to-br ${feature.color} mb-4 group-hover:scale-110 transition-transform shadow-lg`}>
                 <feature.icon className="w-6 h-6 text-white" />
               </div>
-              <h3 className="text-lg text-white mb-2">{feature.title}</h3>
-              <p className="text-sm text-slate-400">{feature.description}</p>
+              <h3 className="text-lg text-heading mb-2">{feature.title}</h3>
+              <p className="text-sm text-text-muted">{feature.description}</p>
             </motion.div>
           ))}
         </div>
 
         {/* Upcoming sessions */}
-        <div className="bg-gradient-to-br from-slate-800/50 to-slate-900/50 backdrop-blur-sm border border-slate-700/50 rounded-2xl p-8">
-          <h3 className="text-xl text-white mb-6">Upcoming Live Sessions</h3>
+        <div className="bg-gradient-to-br from-slate-800/50 to-slate-900/50 backdrop-blur-sm border border-surface-border rounded-2xl p-8">
+          <h3 className="text-xl text-heading mb-6">Upcoming Live Sessions</h3>
           <div className="space-y-4">
             {upcomingSessions.map((session, index) => (
               <motion.div
@@ -109,17 +109,17 @@ export function MentorshipSection() {
                 whileInView={{ opacity: 1, x: 0 }}
                 transition={{ delay: index * 0.1 }}
                 viewport={{ once: true }}
-                className="bg-slate-800/50 backdrop-blur-sm border border-slate-700/50 rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:shadow-xl hover:border-teal-500/50 transition-all"
+                className="bg-surface backdrop-blur-sm border border-surface-border rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:shadow-xl hover:border-teal-500/50 transition-all"
               >
                 <div className="flex-1">
                   <div className="flex items-center gap-2 mb-2">
                     <span className="px-2 py-1 bg-teal-500/20 text-teal-400 text-xs rounded border border-teal-500/30">{session.branch}</span>
                     <h4 className="text-white">{session.topic}</h4>
                   </div>
-                  <p className="text-sm text-slate-400">by {session.mentor}</p>
+                  <p className="text-sm text-text-muted">by {session.mentor}</p>
                 </div>
                 <div className="flex items-center gap-4">
-                  <span className="text-sm text-slate-400">{session.date}</span>
+                  <span className="text-sm text-text-muted">{session.date}</span>
                   <button className="px-4 py-2 bg-gradient-to-r from-teal-500 to-cyan-600 text-white rounded-lg hover:shadow-xl transition-all whitespace-nowrap">
                     Register
                   </button>
@@ -137,9 +137,9 @@ export function MentorshipSection() {
             { value: '30+', label: 'Weekly Sessions' },
             { value: '5,000+', label: 'Community Members' },
           ].map((stat, index) => (
-            <div key={index} className="bg-slate-800/50 backdrop-blur-sm border border-slate-700/50 rounded-xl p-6 text-center">
-              <div className="text-2xl text-white mb-2">{stat.value}</div>
-              <div className="text-sm text-slate-400">{stat.label}</div>
+            <div key={index} className="bg-surface backdrop-blur-sm border border-surface-border rounded-xl p-6 text-center">
+              <div className="text-2xl text-heading mb-2">{stat.value}</div>
+              <div className="text-sm text-text-muted">{stat.label}</div>
             </div>
           ))}
         </div>

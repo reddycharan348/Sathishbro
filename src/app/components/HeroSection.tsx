@@ -36,7 +36,7 @@ export function HeroSection({ setActiveSection }: HeroSectionProps) {
             className="inline-flex items-center gap-2 px-4 py-2 bg-blue-600/10 backdrop-blur-sm rounded-full border border-blue-500/30 shadow-lg shadow-blue-500/20"
           >
             <Sparkles className="w-4 h-4 text-cyan-400 animate-pulse" />
-            <span className="text-sm text-slate-200">One Platform. Every Engineer. Every Career.</span>
+            <span className="text-sm text-heading">One Platform. Every Engineer. Every Career.</span>
           </motion.div>
 
           {/* Main heading */}
@@ -57,7 +57,7 @@ export function HeroSection({ setActiveSection }: HeroSectionProps) {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.4 }}
-            className="text-xl text-slate-400 max-w-3xl mx-auto"
+            className="text-xl text-text-muted max-w-3xl mx-auto"
           >
             Master core subjects, build industry skills, work on real projects, and land your dream job.
             Supporting CSE, AI/DS, ECE, EEE, Mechanical & Civil engineering students.
@@ -81,7 +81,7 @@ export function HeroSection({ setActiveSection }: HeroSectionProps) {
             </button>
             <button
               onClick={() => scrollToSection('roadmap')}
-              className="px-8 py-4 bg-slate-900/50 backdrop-blur-sm border border-blue-500/30 text-white rounded-xl hover:bg-slate-800/50 hover:border-blue-400/50 hover:shadow-lg hover:shadow-blue-500/20 transition-all flex items-center gap-2"
+              className="px-8 py-4 bg-card-bg backdrop-blur-sm border border-blue-500/30 text-white rounded-xl hover:bg-surface hover:border-blue-400/50 hover:shadow-lg hover:shadow-blue-500/20 transition-all flex items-center gap-2"
             >
               <Play className="w-5 h-5" />
               View Roadmap
@@ -93,7 +93,7 @@ export function HeroSection({ setActiveSection }: HeroSectionProps) {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.6, delay: 0.8 }}
-            className="pt-8 flex flex-wrap items-center justify-center gap-8 text-sm text-slate-400"
+            className="pt-8 flex flex-wrap items-center justify-center gap-8 text-sm text-text-muted"
           >
             {[
               'No Credit Card Required',

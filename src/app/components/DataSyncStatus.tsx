@@ -152,12 +152,12 @@ export function DataSyncStatus() {
       animate={{ opacity: 1, y: 0 }}
       className="fixed bottom-4 right-4 z-50 max-w-sm"
     >
-      <div className="bg-slate-900 border border-slate-800 rounded-lg shadow-2xl p-4 backdrop-blur-sm">
+      <div className="bg-surface border border-card-border rounded-lg shadow-2xl p-4 backdrop-blur-sm">
         {/* Status Header */}
         <div className="flex items-center gap-3 mb-3">
           {isBackendOnline === null ? (
             <>
-              <RefreshCw className="w-5 h-5 text-slate-400 animate-spin" />
+              <RefreshCw className="w-5 h-5 text-text-muted animate-spin" />
               <div className="flex-1">
                 <div className="text-sm text-white">Checking status...</div>
               </div>
@@ -167,7 +167,7 @@ export function DataSyncStatus() {
               <Cloud className="w-5 h-5 text-green-400" />
               <div className="flex-1">
                 <div className="text-sm text-white">Backend Online</div>
-                <div className="text-xs text-slate-400">All systems operational</div>
+                <div className="text-xs text-text-muted">All systems operational</div>
               </div>
             </>
           ) : (
@@ -175,7 +175,7 @@ export function DataSyncStatus() {
               <CloudOff className="w-5 h-5 text-orange-400" />
               <div className="flex-1">
                 <div className="text-sm text-white">Backend Offline</div>
-                <div className="text-xs text-slate-400">Forms save locally</div>
+                <div className="text-xs text-text-muted">Forms save locally</div>
               </div>
             </>
           )}
@@ -184,20 +184,20 @@ export function DataSyncStatus() {
         {/* Pending Data Info */}
         {totalPending > 0 && (
           <>
-            <div className="border-t border-slate-800 pt-3 mb-3">
+            <div className="border-t border-card-border pt-3 mb-3">
               <div className="flex items-center gap-2 mb-2">
                 <Database className="w-4 h-4 text-blue-400" />
-                <div className="text-xs text-slate-400">Pending Sync</div>
+                <div className="text-xs text-text-muted">Pending Sync</div>
               </div>
               
               {pendingData.enrollments > 0 && (
-                <div className="text-xs text-slate-300 ml-6">
+                <div className="text-xs text-text-secondary ml-6">
                   • {pendingData.enrollments} enrollment{pendingData.enrollments !== 1 ? 's' : ''}
                 </div>
               )}
               
               {pendingData.getStarted > 0 && (
-                <div className="text-xs text-slate-300 ml-6">
+                <div className="text-xs text-text-secondary ml-6">
                   • {pendingData.getStarted} get started form{pendingData.getStarted !== 1 ? 's' : ''}
                 </div>
               )}
@@ -211,10 +211,10 @@ export function DataSyncStatus() {
               disabled={isSyncing || !isBackendOnline}
               className={`w-full flex items-center justify-center gap-2 px-4 py-2 rounded-lg text-sm transition-all ${
                 isSyncing
-                  ? 'bg-slate-800 text-slate-400 cursor-not-allowed'
+                  ? 'bg-surface text-text-muted cursor-not-allowed'
                   : isBackendOnline
                   ? 'bg-gradient-to-r from-blue-600 to-cyan-500 text-white hover:shadow-lg hover:shadow-blue-500/50'
-                  : 'bg-slate-800 text-slate-500 cursor-not-allowed'
+                  : 'bg-surface text-text-muted cursor-not-allowed'
               }`}
             >
               {isSyncing ? (
@@ -254,7 +254,7 @@ export function DataSyncStatus() {
 
         {/* Info Text */}
         {!isBackendOnline && totalPending > 0 && (
-          <div className="mt-3 pt-3 border-t border-slate-800 text-xs text-slate-400">
+          <div className="mt-3 pt-3 border-t border-card-border text-xs text-text-muted">
             Your data is saved locally and will sync automatically when the backend is available.
           </div>
         )}

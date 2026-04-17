@@ -612,10 +612,10 @@ export function AIToolsListSection() {
             <Sparkles className="w-4 h-4 text-purple-400" />
             <span className="text-purple-400">50+ AI Tools</span>
           </div>
-          <h2 className="text-3xl sm:text-4xl text-white mb-4">
+          <h2 className="text-3xl sm:text-4xl text-heading mb-4">
             Essential AI Tools for Students
           </h2>
-          <p className="text-lg text-slate-400 max-w-3xl mx-auto">
+          <p className="text-lg text-text-muted max-w-3xl mx-auto">
             Boost your productivity and learning with these cutting-edge AI tools across coding, 
             writing, design, research, and more. All tested and recommended for students.
           </p>
@@ -631,7 +631,7 @@ export function AIToolsListSection() {
                 className={`px-5 py-2.5 rounded-xl border transition-all text-sm ${
                   selectedCategory === category.id
                     ? 'bg-purple-600 border-purple-500 text-white shadow-lg shadow-purple-500/20'
-                    : 'bg-slate-800/50 border-slate-700/50 text-slate-300 hover:border-purple-500/50 hover:bg-slate-800'
+                    : 'bg-surface border-surface-border text-text-secondary hover:border-purple-500/50 hover:bg-surface'
                 }`}
               >
                 {category.name}
@@ -643,21 +643,21 @@ export function AIToolsListSection() {
 
         {/* Stats */}
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-12">
-          <div className="bg-slate-800/50 backdrop-blur-sm border border-slate-700/50 rounded-xl p-4 text-center">
-            <div className="text-2xl text-white mb-1">{filteredTools.length}</div>
-            <div className="text-xs text-slate-400">AI Tools Available</div>
+          <div className="bg-surface backdrop-blur-sm border border-surface-border rounded-xl p-4 text-center">
+            <div className="text-2xl text-heading mb-1">{filteredTools.length}</div>
+            <div className="text-xs text-text-muted">AI Tools Available</div>
           </div>
-          <div className="bg-slate-800/50 backdrop-blur-sm border border-slate-700/50 rounded-xl p-4 text-center">
-            <div className="text-2xl text-white mb-1">{categories.length - 1}</div>
-            <div className="text-xs text-slate-400">Categories</div>
+          <div className="bg-surface backdrop-blur-sm border border-surface-border rounded-xl p-4 text-center">
+            <div className="text-2xl text-heading mb-1">{categories.length - 1}</div>
+            <div className="text-xs text-text-muted">Categories</div>
           </div>
-          <div className="bg-slate-800/50 backdrop-blur-sm border border-slate-700/50 rounded-xl p-4 text-center">
-            <div className="text-2xl text-white mb-1">{filteredTools.filter(t => t.popular).length}</div>
-            <div className="text-xs text-slate-400">Popular Tools</div>
+          <div className="bg-surface backdrop-blur-sm border border-surface-border rounded-xl p-4 text-center">
+            <div className="text-2xl text-heading mb-1">{filteredTools.filter(t => t.popular).length}</div>
+            <div className="text-xs text-text-muted">Popular Tools</div>
           </div>
-          <div className="bg-slate-800/50 backdrop-blur-sm border border-slate-700/50 rounded-xl p-4 text-center">
-            <div className="text-2xl text-white mb-1">Free</div>
-            <div className="text-xs text-slate-400">Most Have Free Tier</div>
+          <div className="bg-surface backdrop-blur-sm border border-surface-border rounded-xl p-4 text-center">
+            <div className="text-2xl text-heading mb-1">Free</div>
+            <div className="text-xs text-text-muted">Most Have Free Tier</div>
           </div>
         </div>
 
@@ -670,7 +670,7 @@ export function AIToolsListSection() {
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ delay: index * 0.05 }}
               viewport={{ once: true }}
-              className="bg-slate-800/30 backdrop-blur-sm border border-slate-700/50 rounded-2xl p-6 hover:bg-slate-800/50 hover:border-purple-500/50 transition-all group relative"
+              className="bg-surface backdrop-blur-sm border border-surface-border rounded-2xl p-6 hover:bg-surface hover:border-purple-500/50 transition-all group relative"
             >
               {/* Popular badge */}
               {tool.popular && (
@@ -688,17 +688,17 @@ export function AIToolsListSection() {
               </div>
 
               {/* Content */}
-              <h3 className="text-lg text-white mb-2 group-hover:text-purple-400 transition-colors">
+              <h3 className="text-lg text-heading mb-2 group-hover:text-purple-400 transition-colors">
                 {tool.name}
               </h3>
-              <p className="text-sm text-slate-400 mb-4 line-clamp-2">
+              <p className="text-sm text-text-muted mb-4 line-clamp-2">
                 {tool.description}
               </p>
 
               {/* Features */}
               <div className="space-y-2 mb-4">
                 {tool.features.map((feature, idx) => (
-                  <div key={idx} className="flex items-center gap-2 text-xs text-slate-500">
+                  <div key={idx} className="flex items-center gap-2 text-xs text-text-muted">
                     <div className="w-1 h-1 rounded-full bg-purple-400"></div>
                     {feature}
                   </div>
@@ -707,7 +707,7 @@ export function AIToolsListSection() {
 
               {/* Category tag */}
               <div className="flex items-center justify-between">
-                <span className="px-3 py-1 bg-slate-700/50 text-slate-400 text-xs rounded-full">
+                <span className="px-3 py-1 bg-slate-700/50 text-text-muted text-xs rounded-full">
                   {tool.category}
                 </span>
                 <a
@@ -727,17 +727,17 @@ export function AIToolsListSection() {
         {/* No results message */}
         {filteredTools.length === 0 && (
           <div className="text-center py-12">
-            <p className="text-slate-400">No tools found in this category.</p>
+            <p className="text-text-muted">No tools found in this category.</p>
           </div>
         )}
 
         {/* Bottom CTA */}
         <div className="mt-16 text-center">
           <div className="bg-gradient-to-r from-purple-600/10 to-cyan-600/10 border border-purple-500/20 rounded-2xl p-8">
-            <h3 className="text-2xl text-white mb-3">
+            <h3 className="text-2xl text-heading mb-3">
               Want More AI Learning Resources?
             </h3>
-            <p className="text-slate-400 mb-6 max-w-2xl mx-auto">
+            <p className="text-text-muted mb-6 max-w-2xl mx-auto">
               Join EduPulseX to get personalized AI tool recommendations, exclusive tutorials, 
               and learn how to integrate these tools into your study workflow.
             </p>

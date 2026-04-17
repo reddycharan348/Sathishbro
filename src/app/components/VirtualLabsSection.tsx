@@ -36,17 +36,17 @@ export function VirtualLabsSection() {
   ];
 
   return (
-    <div className="py-20 bg-slate-900">
+    <div className="py-20 bg-surface">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section header */}
         <div className="text-center mb-16">
           <div className="inline-block px-4 py-2 bg-purple-500/10 border border-purple-500/20 text-purple-400 rounded-full text-sm mb-4">
             Virtual Labs & Projects
           </div>
-          <h2 className="text-3xl sm:text-4xl text-white mb-4">
+          <h2 className="text-3xl sm:text-4xl text-heading mb-4">
             Learn by Doing
           </h2>
-          <p className="text-lg text-slate-400 max-w-2xl mx-auto">
+          <p className="text-lg text-text-muted max-w-2xl mx-auto">
             Access virtual labs and work on real projects without expensive hardware.
             From simulations to final-year projects, we've got you covered.
           </p>
@@ -61,25 +61,25 @@ export function VirtualLabsSection() {
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ delay: index * 0.1 }}
               viewport={{ once: true }}
-              className="bg-slate-800/50 backdrop-blur-sm border border-slate-700/50 rounded-2xl p-6 hover:shadow-2xl hover:border-purple-500/50 transition-all group"
+              className="bg-surface backdrop-blur-sm border border-surface-border rounded-2xl p-6 hover:shadow-2xl hover:border-purple-500/50 transition-all group"
             >
               <div className={`inline-flex p-3 rounded-xl bg-gradient-to-br ${feature.color} mb-4 group-hover:scale-110 transition-transform shadow-lg`}>
                 <feature.icon className="w-6 h-6 text-white" />
               </div>
-              <h3 className="text-lg text-white mb-2">{feature.title}</h3>
-              <p className="text-sm text-slate-400">{feature.description}</p>
+              <h3 className="text-lg text-heading mb-2">{feature.title}</h3>
+              <p className="text-sm text-text-muted">{feature.description}</p>
             </motion.div>
           ))}
         </div>
 
         {/* Sample projects showcase */}
-        <div className="bg-gradient-to-br from-slate-800 to-slate-900 border border-slate-700/50 rounded-2xl p-8 lg:p-12">
+        <div className="bg-gradient-to-br from-slate-800 to-slate-900 border border-surface-border rounded-2xl p-8 lg:p-12">
           <div className="grid lg:grid-cols-2 gap-8 items-center">
             <div>
-              <h3 className="text-2xl text-white mb-4">
+              <h3 className="text-2xl text-heading mb-4">
                 100+ Project Ideas Across All Branches
               </h3>
-              <p className="text-slate-400 mb-6">
+              <p className="text-text-muted mb-6">
                 Get access to comprehensive project documentation, source code, and step-by-step implementation guides.
                 Perfect for final-year projects and internship applications.
               </p>
@@ -90,7 +90,7 @@ export function VirtualLabsSection() {
                   'Industry mentor guidance',
                   'Presentation templates',
                 ].map((item, index) => (
-                  <li key={index} className="flex items-center gap-3 text-slate-300">
+                  <li key={index} className="flex items-center gap-3 text-text-secondary">
                     <div className="w-5 h-5 rounded-full bg-teal-500/20 flex items-center justify-center">
                       <div className="w-2 h-2 rounded-full bg-teal-400" />
                     </div>

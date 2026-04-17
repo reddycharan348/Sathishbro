@@ -134,7 +134,7 @@ function RoleCard({ role, idx }: { role: typeof JOB_ROLES[0]; idx: number }) {
       viewport={{ once: true }}
       className="group h-full"
     >
-      <div className="relative bg-slate-900/70 border border-slate-800 rounded-2xl overflow-hidden h-full flex flex-col transition-all duration-300 hover:border-blue-500/40 hover:shadow-xl hover:shadow-blue-500/10">
+      <div className="relative bg-card-bg border border-card-border rounded-2xl overflow-hidden h-full flex flex-col transition-all duration-300 hover:border-blue-500/40 hover:shadow-xl hover:shadow-blue-500/10">
         {/* top accent */}
         <div className="h-1 bg-gradient-to-r from-blue-600 to-cyan-500" />
 
@@ -142,7 +142,7 @@ function RoleCard({ role, idx }: { role: typeof JOB_ROLES[0]; idx: number }) {
           {/* header */}
           <div className="flex items-start justify-between gap-3 mb-3">
             <div className="flex-1">
-              <h3 className="text-base text-white leading-snug mb-2 group-hover:text-blue-300 transition-colors">
+              <h3 className="text-base text-heading leading-snug mb-2 group-hover:text-blue-300 transition-colors">
                 {role.title}
               </h3>
               <div className="flex flex-wrap items-center gap-1.5">
@@ -160,17 +160,17 @@ function RoleCard({ role, idx }: { role: typeof JOB_ROLES[0]; idx: number }) {
           </div>
 
           {/* description */}
-          <p className="text-xs text-slate-500 mb-4 leading-relaxed">{role.desc}</p>
+          <p className="text-xs text-text-muted mb-4 leading-relaxed">{role.desc}</p>
 
           {/* salary bar */}
           <div className="mb-4">
             <div className="flex items-center justify-between mb-1.5">
-              <span className="text-xs text-slate-500 flex items-center gap-1">
+              <span className="text-xs text-text-muted flex items-center gap-1">
                 <DollarSign className="w-3 h-3 text-blue-400" /> Salary
               </span>
               <span className="text-sm text-white">{role.salary}</span>
             </div>
-            <div className="h-1.5 bg-slate-800 rounded-full overflow-hidden">
+            <div className="h-1.5 bg-surface rounded-full overflow-hidden">
               <motion.div
                 initial={{ width: 0 }}
                 whileInView={{ width: `${salaryPct}%` }}
@@ -183,7 +183,7 @@ function RoleCard({ role, idx }: { role: typeof JOB_ROLES[0]; idx: number }) {
 
           {/* experience + demand */}
           <div className="flex flex-wrap items-center gap-2 mb-4">
-            <span className="flex items-center gap-1 text-xs text-slate-400 bg-slate-800/70 border border-slate-700 px-2.5 py-1 rounded-lg">
+            <span className="flex items-center gap-1 text-xs text-text-muted bg-surface border border-surface-border px-2.5 py-1 rounded-lg">
               <Clock className="w-3 h-3 text-blue-400" /> {role.experience}
             </span>
             <DemandBadge demand={role.demand} />
@@ -206,12 +206,12 @@ function RoleCard({ role, idx }: { role: typeof JOB_ROLES[0]; idx: number }) {
             <p className="text-xs text-slate-600 mb-2 flex items-center gap-1">
               <Building className="w-3 h-3" /> Hiring Companies
             </p>
-            <p className="text-xs text-slate-400">{role.companies.join('  ·  ')}</p>
+            <p className="text-xs text-text-muted">{role.companies.join('  ·  ')}</p>
           </div>
 
           {/* footer */}
-          <div className="mt-auto pt-4 border-t border-slate-800 flex items-center justify-between">
-            <div className="flex items-center gap-1.5 text-xs text-slate-500">
+          <div className="mt-auto pt-4 border-t border-card-border flex items-center justify-between">
+            <div className="flex items-center gap-1.5 text-xs text-text-muted">
               <MapPin className="w-3.5 h-3.5 text-blue-400" />
               <span className="text-blue-400 font-medium">{role.openings.toLocaleString()}+</span>
               <span>openings</span>
@@ -233,7 +233,7 @@ function FeaturedRoleCard({ role }: { role: typeof JOB_ROLES[0] }) {
   const salaryPct = Math.min(100, (role.salaryMax / 22) * 100);
 
   return (
-    <div className="bg-slate-900/80 border border-blue-500/35 rounded-2xl overflow-hidden shadow-2xl shadow-blue-900/20 mb-10">
+    <div className="bg-card-bg border border-blue-500/35 rounded-2xl overflow-hidden shadow-2xl shadow-blue-900/20 mb-10">
       <div className="h-1.5 bg-gradient-to-r from-blue-600 to-cyan-500" />
       <div className="p-8">
         <div className="flex flex-col lg:flex-row gap-8">
@@ -252,8 +252,8 @@ function FeaturedRoleCard({ role }: { role: typeof JOB_ROLES[0] }) {
               <DemandBadge demand={role.demand} />
             </div>
 
-            <h3 className="text-2xl text-white mb-2">{role.title}</h3>
-            <p className="text-slate-400 text-sm mb-5 leading-relaxed">{role.desc}</p>
+            <h3 className="text-2xl text-heading mb-2">{role.title}</h3>
+            <p className="text-text-muted text-sm mb-5 leading-relaxed">{role.desc}</p>
 
             {/* skills */}
             <div className="mb-5">
@@ -270,18 +270,18 @@ function FeaturedRoleCard({ role }: { role: typeof JOB_ROLES[0] }) {
             {/* companies */}
             <div>
               <p className="text-xs text-slate-600 mb-2">Top Hiring Companies</p>
-              <p className="text-sm text-slate-300">{role.companies.join('  ·  ')}</p>
+              <p className="text-sm text-text-secondary">{role.companies.join('  ·  ')}</p>
             </div>
           </div>
 
           {/* right */}
           <div className="lg:w-56 space-y-5">
-            <div className="bg-slate-800/60 border border-slate-700/50 rounded-xl p-5 space-y-4">
+            <div className="bg-surface border border-surface-border rounded-xl p-5 space-y-4">
               <div>
-                <p className="text-xs text-slate-500 mb-1 flex items-center gap-1">
+                <p className="text-xs text-text-muted mb-1 flex items-center gap-1">
                   <DollarSign className="w-3 h-3 text-blue-400" /> Annual Salary
                 </p>
-                <p className="text-xl text-white">{role.salary}</p>
+                <p className="text-xl text-heading">{role.salary}</p>
                 <div className="h-1.5 bg-slate-700 rounded-full mt-2 overflow-hidden">
                   <motion.div
                     initial={{ width: 0 }} whileInView={{ width: `${salaryPct}%` }}
@@ -291,13 +291,13 @@ function FeaturedRoleCard({ role }: { role: typeof JOB_ROLES[0] }) {
                 </div>
               </div>
               <div>
-                <p className="text-xs text-slate-500 mb-1 flex items-center gap-1">
+                <p className="text-xs text-text-muted mb-1 flex items-center gap-1">
                   <Clock className="w-3 h-3 text-blue-400" /> Experience
                 </p>
                 <p className="text-sm text-white">{role.experience}</p>
               </div>
               <div>
-                <p className="text-xs text-slate-500 mb-1 flex items-center gap-1">
+                <p className="text-xs text-text-muted mb-1 flex items-center gap-1">
                   <MapPin className="w-3 h-3 text-blue-400" /> Openings
                 </p>
                 <p className="text-xl text-blue-400">{role.openings.toLocaleString()}+</p>
@@ -370,10 +370,10 @@ export function JobRolesSection() {
             className="inline-flex items-center gap-2 px-5 py-2 bg-blue-600/10 border border-blue-500/30 text-blue-400 rounded-full text-sm mb-5">
             <Briefcase className="w-4 h-4" /> Career Opportunities
           </motion.div>
-          <h2 className="text-4xl sm:text-5xl text-white mb-4 bg-gradient-to-r from-blue-400 to-cyan-400 bg-clip-text text-transparent tracking-tight">
+          <h2 className="text-4xl sm:text-5xl text-heading mb-4 bg-gradient-to-r from-blue-400 to-cyan-400 bg-clip-text text-transparent tracking-tight">
             Explore Your Career Path
           </h2>
-          <p className="text-base text-slate-400 max-w-2xl mx-auto leading-7">
+          <p className="text-base text-text-muted max-w-2xl mx-auto leading-7">
             Discover {JOB_ROLES.length}+ job roles across all engineering branches with salary insights,
             required skills, top hiring companies, and live job links.
           </p>
@@ -390,10 +390,10 @@ export function JobRolesSection() {
           ] as const).map((s, i) => (
             <motion.div key={i} initial={{ opacity: 0, scale: 0.9 }} whileInView={{ opacity: 1, scale: 1 }}
               transition={{ delay: i * 0.08 }} viewport={{ once: true }} whileHover={{ y: -4 }}
-              className="bg-slate-900/70 border border-slate-800 rounded-2xl p-5 text-center hover:border-blue-500/40 hover:shadow-lg hover:shadow-blue-500/10 transition-all">
+              className="bg-card-bg border border-card-border rounded-2xl p-5 text-center hover:border-blue-500/40 hover:shadow-lg hover:shadow-blue-500/10 transition-all">
               <s.icon className="w-5 h-5 text-blue-400 mx-auto mb-2" />
-              <div className="text-2xl text-white bg-gradient-to-r from-blue-400 to-cyan-400 bg-clip-text text-transparent mb-1">{s.value}</div>
-              <div className="text-sm text-slate-300 mb-0.5">{s.label}</div>
+              <div className="text-2xl text-heading bg-gradient-to-r from-blue-400 to-cyan-400 bg-clip-text text-transparent mb-1">{s.value}</div>
+              <div className="text-sm text-text-secondary mb-0.5">{s.label}</div>
               <div className="text-xs text-slate-600">{s.sub}</div>
             </motion.div>
           ))}
@@ -403,7 +403,7 @@ export function JobRolesSection() {
         <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
           <div className="flex items-center gap-2 mb-4">
             <Star className="w-4 h-4 text-blue-400" />
-            <span className="text-sm text-slate-400">Most In-Demand Role</span>
+            <span className="text-sm text-text-muted">Most In-Demand Role</span>
           </div>
           <FeaturedRoleCard role={featuredRole} />
         </motion.div>
@@ -415,24 +415,24 @@ export function JobRolesSection() {
           {/* search + sort */}
           <div className="flex flex-col sm:flex-row gap-3">
             <div className="relative flex-1">
-              <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-500" />
+              <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-text-muted" />
               <input
                 type="text" value={search} onChange={e => { setSearch(e.target.value); setPage(1); }}
                 placeholder="Search by title, skill, or company…"
-                className="w-full pl-11 pr-10 py-3 bg-slate-800/70 border border-slate-700 rounded-xl text-slate-300 placeholder-slate-500 focus:outline-none focus:border-blue-500 focus:bg-slate-800 text-sm transition-all"
+                className="w-full pl-11 pr-10 py-3 bg-surface border border-surface-border rounded-xl text-text-secondary placeholder-slate-500 focus:outline-none focus:border-blue-500 focus:bg-surface text-sm transition-all"
               />
               {search && (
                 <button onClick={() => setSearch('')} className="absolute right-4 top-1/2 -translate-y-1/2">
-                  <X className="w-4 h-4 text-slate-500 hover:text-white transition-colors" />
+                  <X className="w-4 h-4 text-text-muted hover:text-white transition-colors" />
                 </button>
               )}
             </div>
             <div className="relative">
               <select value={sort} onChange={e => { setSort(e.target.value); setPage(1); }}
-                className="appearance-none pl-4 pr-10 py-3 bg-slate-800/70 border border-slate-700 rounded-xl text-slate-300 text-sm focus:outline-none focus:border-blue-500 transition-all">
+                className="appearance-none pl-4 pr-10 py-3 bg-surface border border-surface-border rounded-xl text-text-secondary text-sm focus:outline-none focus:border-blue-500 transition-all">
                 {SORT_OPTIONS.map(o => <option key={o.value} value={o.value}>{o.label}</option>)}
               </select>
-              <ChevronDown className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-500 pointer-events-none" />
+              <ChevronDown className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-text-muted pointer-events-none" />
             </div>
           </div>
 
@@ -446,11 +446,11 @@ export function JobRolesSection() {
                   className={`flex items-center gap-1.5 px-4 py-2 rounded-xl text-sm transition-all ${
                     branch === b
                       ? 'bg-gradient-to-r from-blue-600 to-cyan-500 text-white shadow-lg shadow-blue-500/20'
-                      : 'bg-slate-800/70 text-slate-300 border border-slate-700 hover:border-blue-500/40 hover:text-white'
+                      : 'bg-surface text-text-secondary border border-surface-border hover:border-blue-500/40 hover:text-white'
                   }`}>
                   {Icon && <Icon className="w-3.5 h-3.5" />}
                   {b === 'All' ? 'All Branches' : b}
-                  <span className={`text-xs px-1.5 py-0.5 rounded-full ${branch === b ? 'bg-white/20' : 'bg-slate-700 text-slate-500'}`}>
+                  <span className={`text-xs px-1.5 py-0.5 rounded-full ${branch === b ? 'bg-white/20' : 'bg-slate-700 text-text-muted'}`}>
                     {count}
                   </span>
                 </button>
@@ -465,7 +465,7 @@ export function JobRolesSection() {
               {['All', 'High', 'Medium', 'Emerging'].map(d => (
                 <button key={d} onClick={() => { setDemand(d); setPage(1); }}
                   className={`px-3.5 py-1.5 rounded-xl text-xs transition-all ${
-                    demand === d ? 'bg-blue-600 text-white shadow-lg shadow-blue-500/25' : 'bg-slate-800/70 text-slate-400 border border-slate-700 hover:border-blue-500/40 hover:text-white'
+                    demand === d ? 'bg-blue-600 text-white shadow-lg shadow-blue-500/25' : 'bg-surface text-text-muted border border-surface-border hover:border-blue-500/40 hover:text-white'
                   }`}>{d === 'All' ? 'All Demand' : d}</button>
               ))}
             </div>
@@ -473,13 +473,13 @@ export function JobRolesSection() {
 
           {/* result count + clear */}
           <div className="flex items-center justify-between">
-            <p className="text-xs text-slate-500">
+            <p className="text-xs text-text-muted">
               Showing <span className="text-blue-400">{Math.min(visible.length, filtered.length)}</span> of{' '}
               <span className="text-blue-400">{filtered.length}</span> roles
               {search && <> for "<span className="text-white">{search}</span>"</>}
             </p>
             {isFiltered && (
-              <button onClick={clearFilters} className="text-xs text-slate-500 hover:text-blue-400 transition-colors">
+              <button onClick={clearFilters} className="text-xs text-text-muted hover:text-blue-400 transition-colors">
                 Clear filters ×
               </button>
             )}
@@ -492,7 +492,7 @@ export function JobRolesSection() {
             <motion.div key="empty" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
               className="py-24 text-center">
               <Search className="w-14 h-14 mx-auto mb-4 text-slate-700" />
-              <p className="text-base text-slate-500 mb-2">No roles match your search.</p>
+              <p className="text-base text-text-muted mb-2">No roles match your search.</p>
               <button onClick={clearFilters} className="text-sm text-blue-400 hover:underline">Clear all filters</button>
             </motion.div>
           ) : (
@@ -511,7 +511,7 @@ export function JobRolesSection() {
             className="flex justify-center mt-10">
             <motion.button onClick={() => setPage(p => p + 1)}
               whileHover={{ scale: 1.04, y: -2 }} whileTap={{ scale: 0.97 }}
-              className="px-10 py-3.5 bg-slate-800/70 border border-slate-700 text-slate-300 rounded-xl text-sm hover:border-blue-500/40 hover:text-white hover:shadow-lg hover:shadow-blue-500/10 transition-all flex items-center gap-2">
+              className="px-10 py-3.5 bg-surface border border-surface-border text-text-secondary rounded-xl text-sm hover:border-blue-500/40 hover:text-white hover:shadow-lg hover:shadow-blue-500/10 transition-all flex items-center gap-2">
               <ChevronDown className="w-4 h-4" />
               Load More Roles ({filtered.length - visible.length} remaining)
             </motion.button>
@@ -520,10 +520,10 @@ export function JobRolesSection() {
 
         {/* ══════ TOP COMPANIES ══════ */}
         <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}
-          className="mt-16 bg-slate-900/50 border border-slate-800 rounded-2xl p-8">
+          className="mt-16 bg-card-bg border border-card-border rounded-2xl p-8">
           <div className="flex items-center gap-2 mb-6">
             <Building className="w-5 h-5 text-blue-400" />
-            <h3 className="text-lg text-white">Top Hiring Companies</h3>
+            <h3 className="text-lg text-heading">Top Hiring Companies</h3>
           </div>
           <div className="grid grid-cols-3 sm:grid-cols-4 lg:grid-cols-8 gap-3">
             {['Google', 'Microsoft', 'Amazon', 'Intel', 'Qualcomm', 'L&T', 'Tata Motors', 'NVIDIA',
@@ -545,7 +545,7 @@ export function JobRolesSection() {
             return (
               <motion.button key={b} onClick={() => { setBranch(b); setPage(1); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
                 whileHover={{ y: -4 }} whileTap={{ scale: 0.96 }}
-                className="bg-slate-900/60 border border-slate-800 rounded-2xl p-4 text-center hover:border-blue-500/40 hover:shadow-lg hover:shadow-blue-500/10 transition-all group">
+                className="bg-card-bg border border-card-border rounded-2xl p-4 text-center hover:border-blue-500/40 hover:shadow-lg hover:shadow-blue-500/10 transition-all group">
                 <div className="w-9 h-9 mx-auto mb-2 rounded-xl bg-gradient-to-br from-blue-600 to-cyan-500 flex items-center justify-center group-hover:scale-110 transition-transform">
                   <Icon className="w-4 h-4 text-white" />
                 </div>
@@ -564,15 +564,15 @@ export function JobRolesSection() {
             <div>
               <div className="flex items-center gap-2 mb-3">
                 <Target className="w-6 h-6 text-cyan-400" />
-                <h3 className="text-2xl text-white">Ready to Land Your Dream Job?</h3>
+                <h3 className="text-2xl text-heading">Ready to Land Your Dream Job?</h3>
               </div>
-              <p className="text-slate-400 max-w-lg text-sm leading-relaxed">
+              <p className="text-text-muted max-w-lg text-sm leading-relaxed">
                 Get personalized career guidance, AI-powered resume review, mock interviews,
                 and direct connections to top recruiters through EduPulseX.
               </p>
               <div className="flex flex-wrap gap-4 mt-4">
                 {['Personalized Roadmap', 'Resume Builder', 'Mock Interviews'].map((tag, i) => (
-                  <span key={i} className="flex items-center gap-1.5 text-xs text-slate-400">
+                  <span key={i} className="flex items-center gap-1.5 text-xs text-text-muted">
                     <BadgeCheck className="w-3.5 h-3.5 text-blue-400" /> {tag}
                   </span>
                 ))}
@@ -586,7 +586,7 @@ export function JobRolesSection() {
               </motion.button>
               <motion.a href="https://www.linkedin.com/jobs/" target="_blank" rel="noopener noreferrer"
                 whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}
-                className="px-8 py-4 bg-slate-800/70 border border-slate-700 text-slate-300 rounded-xl text-sm hover:border-blue-500/40 hover:text-white transition-all flex items-center gap-2 justify-center">
+                className="px-8 py-4 bg-surface border border-surface-border text-text-secondary rounded-xl text-sm hover:border-blue-500/40 hover:text-white transition-all flex items-center gap-2 justify-center">
                 <Globe className="w-4 h-4" /> Browse LinkedIn Jobs
               </motion.a>
             </div>

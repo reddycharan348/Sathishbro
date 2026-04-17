@@ -105,10 +105,10 @@ export function AdminDataViewer() {
           animate={{ opacity: 1, y: 0 }}
           className="text-center mb-8"
         >
-          <h1 className="text-4xl text-white mb-2 bg-gradient-to-r from-blue-400 to-cyan-400 bg-clip-text text-transparent">
+          <h1 className="text-4xl text-heading mb-2 bg-gradient-to-r from-blue-400 to-cyan-400 bg-clip-text text-transparent">
             Student Data Dashboard
           </h1>
-          <p className="text-slate-400">View and manage all form submissions</p>
+          <p className="text-text-muted">View and manage all form submissions</p>
         </motion.div>
 
         {/* Stats Cards */}
@@ -116,15 +116,15 @@ export function AdminDataViewer() {
           <motion.div
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
-            className="bg-slate-900/50 backdrop-blur-sm border border-blue-500/20 rounded-xl p-6"
+            className="bg-card-bg backdrop-blur-sm border border-blue-500/20 rounded-xl p-6"
           >
             <div className="flex items-center gap-4">
               <div className="p-3 bg-gradient-to-br from-blue-600 to-cyan-500 rounded-lg">
                 <GraduationCap className="w-6 h-6 text-white" />
               </div>
               <div>
-                <div className="text-2xl text-white">{enrollments.length}</div>
-                <div className="text-sm text-slate-400">Course Enrollments</div>
+                <div className="text-2xl text-heading">{enrollments.length}</div>
+                <div className="text-sm text-text-muted">Course Enrollments</div>
               </div>
             </div>
           </motion.div>
@@ -133,15 +133,15 @@ export function AdminDataViewer() {
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ delay: 0.1 }}
-            className="bg-slate-900/50 backdrop-blur-sm border border-cyan-500/20 rounded-xl p-6"
+            className="bg-card-bg backdrop-blur-sm border border-cyan-500/20 rounded-xl p-6"
           >
             <div className="flex items-center gap-4">
               <div className="p-3 bg-gradient-to-br from-cyan-600 to-blue-500 rounded-lg">
                 <Users className="w-6 h-6 text-white" />
               </div>
               <div>
-                <div className="text-2xl text-white">{getStarted.length}</div>
-                <div className="text-sm text-slate-400">Get Started Forms</div>
+                <div className="text-2xl text-heading">{getStarted.length}</div>
+                <div className="text-sm text-text-muted">Get Started Forms</div>
               </div>
             </div>
           </motion.div>
@@ -150,28 +150,28 @@ export function AdminDataViewer() {
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ delay: 0.2 }}
-            className="bg-slate-900/50 backdrop-blur-sm border border-green-500/20 rounded-xl p-6"
+            className="bg-card-bg backdrop-blur-sm border border-green-500/20 rounded-xl p-6"
           >
             <div className="flex items-center gap-4">
               <div className="p-3 bg-gradient-to-br from-green-600 to-emerald-500 rounded-lg">
                 <Calendar className="w-6 h-6 text-white" />
               </div>
               <div>
-                <div className="text-2xl text-white">{enrollments.length + getStarted.length}</div>
-                <div className="text-sm text-slate-400">Total Submissions</div>
+                <div className="text-2xl text-heading">{enrollments.length + getStarted.length}</div>
+                <div className="text-sm text-text-muted">Total Submissions</div>
               </div>
             </div>
           </motion.div>
         </div>
 
         {/* Tab Navigation */}
-        <div className="flex gap-4 mb-6 border-b border-slate-800">
+        <div className="flex gap-4 mb-6 border-b border-card-border">
           <button
             onClick={() => setActiveTab('enrollments')}
             className={`px-6 py-3 transition-all ${
               activeTab === 'enrollments'
                 ? 'text-blue-400 border-b-2 border-blue-400'
-                : 'text-slate-400 hover:text-slate-300'
+                : 'text-text-muted hover:text-text-secondary'
             }`}
           >
             <div className="flex items-center gap-2">
@@ -184,7 +184,7 @@ export function AdminDataViewer() {
             className={`px-6 py-3 transition-all ${
               activeTab === 'getstarted'
                 ? 'text-cyan-400 border-b-2 border-cyan-400'
-                : 'text-slate-400 hover:text-slate-300'
+                : 'text-text-muted hover:text-text-secondary'
             }`}
           >
             <div className="flex items-center gap-2">
@@ -222,33 +222,33 @@ export function AdminDataViewer() {
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          className="bg-slate-900/50 backdrop-blur-sm border border-slate-800 rounded-xl overflow-hidden"
+          className="bg-card-bg backdrop-blur-sm border border-card-border rounded-xl overflow-hidden"
         >
           {loading ? (
             <div className="p-12 text-center">
               <RefreshCw className="w-8 h-8 text-blue-400 animate-spin mx-auto mb-4" />
-              <p className="text-slate-400">Loading data...</p>
+              <p className="text-text-muted">Loading data...</p>
             </div>
           ) : currentData.length === 0 ? (
             <div className="p-12 text-center">
               <Users className="w-12 h-12 text-slate-600 mx-auto mb-4" />
-              <p className="text-slate-400">No submissions yet</p>
+              <p className="text-text-muted">No submissions yet</p>
             </div>
           ) : (
             <div className="overflow-x-auto">
               <table className="w-full">
-                <thead className="bg-slate-800/50 border-b border-slate-700">
+                <thead className="bg-surface border-b border-surface-border">
                   <tr>
-                    <th className="px-6 py-4 text-left text-xs text-slate-400 uppercase tracking-wider">Date</th>
-                    <th className="px-6 py-4 text-left text-xs text-slate-400 uppercase tracking-wider">Name</th>
-                    <th className="px-6 py-4 text-left text-xs text-slate-400 uppercase tracking-wider">Email</th>
-                    <th className="px-6 py-4 text-left text-xs text-slate-400 uppercase tracking-wider">Phone</th>
-                    <th className="px-6 py-4 text-left text-xs text-slate-400 uppercase tracking-wider">College</th>
+                    <th className="px-6 py-4 text-left text-xs text-text-muted uppercase tracking-wider">Date</th>
+                    <th className="px-6 py-4 text-left text-xs text-text-muted uppercase tracking-wider">Name</th>
+                    <th className="px-6 py-4 text-left text-xs text-text-muted uppercase tracking-wider">Email</th>
+                    <th className="px-6 py-4 text-left text-xs text-text-muted uppercase tracking-wider">Phone</th>
+                    <th className="px-6 py-4 text-left text-xs text-text-muted uppercase tracking-wider">College</th>
                     {activeTab === 'enrollments' && (
                       <>
-                        <th className="px-6 py-4 text-left text-xs text-slate-400 uppercase tracking-wider">CR Number</th>
-                        <th className="px-6 py-4 text-left text-xs text-slate-400 uppercase tracking-wider">Course</th>
-                        <th className="px-6 py-4 text-left text-xs text-slate-400 uppercase tracking-wider">Price</th>
+                        <th className="px-6 py-4 text-left text-xs text-text-muted uppercase tracking-wider">CR Number</th>
+                        <th className="px-6 py-4 text-left text-xs text-text-muted uppercase tracking-wider">Course</th>
+                        <th className="px-6 py-4 text-left text-xs text-text-muted uppercase tracking-wider">Price</th>
                       </>
                     )}
                   </tr>
@@ -260,36 +260,36 @@ export function AdminDataViewer() {
                       initial={{ opacity: 0, x: -20 }}
                       animate={{ opacity: 1, x: 0 }}
                       transition={{ delay: index * 0.05 }}
-                      className="hover:bg-slate-800/30 transition-colors"
+                      className="hover:bg-surface transition-colors"
                     >
-                      <td className="px-6 py-4 text-sm text-slate-300 whitespace-nowrap">
+                      <td className="px-6 py-4 text-sm text-text-secondary whitespace-nowrap">
                         <div className="flex items-center gap-2">
-                          <Calendar className="w-4 h-4 text-slate-500" />
+                          <Calendar className="w-4 h-4 text-text-muted" />
                           {formatDate(item.data.timestamp)}
                         </div>
                       </td>
                       <td className="px-6 py-4 text-sm text-white">{item.data.name}</td>
-                      <td className="px-6 py-4 text-sm text-slate-300">
+                      <td className="px-6 py-4 text-sm text-text-secondary">
                         <div className="flex items-center gap-2">
-                          <Mail className="w-4 h-4 text-slate-500" />
+                          <Mail className="w-4 h-4 text-text-muted" />
                           {item.data.gmail}
                         </div>
                       </td>
-                      <td className="px-6 py-4 text-sm text-slate-300">
+                      <td className="px-6 py-4 text-sm text-text-secondary">
                         <div className="flex items-center gap-2">
-                          <Phone className="w-4 h-4 text-slate-500" />
+                          <Phone className="w-4 h-4 text-text-muted" />
                           {item.data.phoneNumber}
                         </div>
                       </td>
-                      <td className="px-6 py-4 text-sm text-slate-300">
+                      <td className="px-6 py-4 text-sm text-text-secondary">
                         <div className="flex items-center gap-2">
-                          <School className="w-4 h-4 text-slate-500" />
+                          <School className="w-4 h-4 text-text-muted" />
                           {item.data.collegeName}
                         </div>
                       </td>
                       {activeTab === 'enrollments' && (
                         <>
-                          <td className="px-6 py-4 text-sm text-slate-300">{item.data.crNumber}</td>
+                          <td className="px-6 py-4 text-sm text-text-secondary">{item.data.crNumber}</td>
                           <td className="px-6 py-4 text-sm text-blue-400">{item.data.course}</td>
                           <td className="px-6 py-4 text-sm text-green-400">{item.data.coursePrice}</td>
                         </>

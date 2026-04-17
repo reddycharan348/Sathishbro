@@ -55,7 +55,7 @@ export function CTASection() {
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.1 }}
               viewport={{ once: true }}
-              className="text-3xl sm:text-4xl md:text-5xl text-white mb-4 sm:mb-6"
+              className="text-3xl sm:text-4xl md:text-5xl text-heading mb-4 sm:mb-6"
             >
               Start Your Engineering Career Journey Today
             </motion.h2>
@@ -65,7 +65,7 @@ export function CTASection() {
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.2 }}
               viewport={{ once: true }}
-              className="text-base sm:text-lg md:text-xl text-white/90 mb-6 sm:mb-8 max-w-2xl mx-auto px-2"
+              className="text-base sm:text-lg md:text-xl text-heading/90 mb-6 sm:mb-8 max-w-2xl mx-auto px-2"
             >
               Join 10,000+ students who transformed their careers with our proven learning system.
               Start with any course for free, no credit card required.

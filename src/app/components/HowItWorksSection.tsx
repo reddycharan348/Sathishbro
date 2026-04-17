@@ -54,7 +54,7 @@ export function HowItWorksSection() {
   ];
 
   return (
-    <div className="py-20 bg-slate-950 relative overflow-hidden">
+    <div className="py-20 bg-page-bg relative overflow-hidden">
       {/* Background effects */}
       <div className="absolute inset-0">
         <div className="absolute top-0 left-1/3 w-[600px] h-[600px] bg-blue-600/10 rounded-full blur-3xl" />
@@ -72,10 +72,10 @@ export function HowItWorksSection() {
           <div className="inline-block px-4 py-2 bg-blue-600/10 border border-blue-500/30 text-blue-400 rounded-full text-sm mb-4">
             Simple, Proven Process
           </div>
-          <h2 className="text-4xl sm:text-5xl text-white mb-4">
+          <h2 className="text-4xl sm:text-5xl text-heading mb-4">
             Your Journey to <span className="bg-gradient-to-r from-blue-400 to-cyan-400 bg-clip-text text-transparent">Success</span>
           </h2>
-          <p className="text-lg text-slate-400 max-w-2xl mx-auto">
+          <p className="text-lg text-text-muted max-w-2xl mx-auto">
             From enrollment to employment in just 12-16 weeks with our structured, AI-driven approach
           </p>
         </motion.div>
@@ -103,7 +103,7 @@ export function HowItWorksSection() {
                   whileHover={{ scale: 1.02, y: -5 }}
                   className="w-full lg:w-5/12 group"
                 >
-                  <div className="bg-slate-900/50 backdrop-blur-sm border border-slate-800 rounded-2xl p-6 hover:border-blue-500/50 transition-all relative overflow-hidden">
+                  <div className="bg-card-bg backdrop-blur-sm border border-card-border rounded-2xl p-6 hover:border-blue-500/50 transition-all relative overflow-hidden">
                     {/* Glow effect */}
                     <div className={`absolute inset-0 bg-gradient-to-br ${step.color} opacity-0 group-hover:opacity-5 transition-opacity`} />
                     
@@ -119,8 +119,8 @@ export function HowItWorksSection() {
                         <step.icon className="w-6 h-6 text-white" />
                       </div>
 
-                      <h3 className="text-xl text-white mb-2">{step.title}</h3>
-                      <p className="text-sm text-slate-400 leading-relaxed mb-4">
+                      <h3 className="text-xl text-heading mb-2">{step.title}</h3>
+                      <p className="text-sm text-text-muted leading-relaxed mb-4">
                         {step.description}
                       </p>
 
@@ -161,7 +161,7 @@ export function HowItWorksSection() {
           className="text-center mt-16"
         >
           <div className="inline-flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-blue-600/10 to-cyan-500/10 border border-blue-500/30 rounded-full">
-            <span className="text-sm text-slate-300">
+            <span className="text-sm text-text-secondary">
               ⚡ <span className="text-white">Join 10,000+ students</span> already on this journey
             </span>
           </div>

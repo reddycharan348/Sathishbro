@@ -11,24 +11,24 @@ export function DashboardSection() {
   ];
 
   return (
-    <div className="py-20 bg-slate-900">
+    <div className="py-20 bg-surface">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section header */}
         <div className="text-center mb-16">
           <div className="inline-block px-4 py-2 bg-blue-500/10 border border-blue-500/20 text-blue-400 rounded-full text-sm mb-4">
             Student Dashboard
           </div>
-          <h2 className="text-3xl sm:text-4xl text-white mb-4">
+          <h2 className="text-3xl sm:text-4xl text-heading mb-4">
             Track Your Engineering Journey
           </h2>
-          <p className="text-lg text-slate-400 max-w-2xl mx-auto">
+          <p className="text-lg text-text-muted max-w-2xl mx-auto">
             Get complete visibility into your learning progress, skills development,
             and career readiness with our comprehensive dashboard.
           </p>
         </div>
 
         {/* Dashboard preview */}
-        <div className="bg-gradient-to-br from-slate-800 to-slate-900 border border-slate-700/50 rounded-2xl p-8 lg:p-12 shadow-2xl">
+        <div className="bg-gradient-to-br from-slate-800 to-slate-900 border border-surface-border rounded-2xl p-8 lg:p-12 shadow-2xl">
           <div className="grid lg:grid-cols-2 gap-8">
             {/* Left side - Stats */}
             <div className="space-y-6">
@@ -37,8 +37,8 @@ export function DashboardSection() {
                   AK
                 </div>
                 <div>
-                  <h3 className="text-xl text-white">Arjun Kumar</h3>
-                  <p className="text-sm text-slate-400">Computer Science Engineering · 3rd Year</p>
+                  <h3 className="text-xl text-heading">Arjun Kumar</h3>
+                  <p className="text-sm text-text-muted">Computer Science Engineering · 3rd Year</p>
                 </div>
               </div>
 
@@ -68,14 +68,14 @@ export function DashboardSection() {
                           className="h-full bg-gradient-to-r from-teal-500 to-cyan-500"
                         />
                       </div>
-                      <span className="text-xs text-slate-400 mt-1 block">{feature.progress}% Complete</span>
+                      <span className="text-xs text-text-muted mt-1 block">{feature.progress}% Complete</span>
                     </div>
                   )}
                   {feature.count !== undefined && (
-                    <div className="text-2xl text-white">{feature.count}</div>
+                    <div className="text-2xl text-heading">{feature.count}</div>
                   )}
                   {feature.score !== undefined && (
-                    <div className="text-2xl text-white">{feature.score}</div>
+                    <div className="text-2xl text-heading">{feature.score}</div>
                   )}
                 </motion.div>
               ))}
@@ -88,7 +88,7 @@ export function DashboardSection() {
                 <div className="absolute inset-0 flex items-center justify-center">
                   <div className="w-32 h-32 rounded-full bg-gradient-to-br from-teal-500 to-cyan-500 flex items-center justify-center shadow-2xl">
                     <div className="text-center">
-                      <div className="text-3xl text-white">82%</div>
+                      <div className="text-3xl text-heading">82%</div>
                       <div className="text-xs text-white/80">Ready</div>
                     </div>
                   </div>

@@ -56,7 +56,7 @@ export function ComparisonSection() {
   ];
 
   return (
-    <div className="py-20 bg-slate-900/50 relative overflow-hidden">
+    <div className="py-20 bg-card-bg relative overflow-hidden">
       {/* Background effects */}
       <div className="absolute inset-0">
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-blue-600/5 rounded-full blur-3xl" />
@@ -73,10 +73,10 @@ export function ComparisonSection() {
           <div className="inline-block px-4 py-2 bg-blue-600/10 border border-blue-500/30 text-blue-400 rounded-full text-sm mb-4">
             Why We're Different
           </div>
-          <h2 className="text-4xl sm:text-5xl text-white mb-4">
+          <h2 className="text-4xl sm:text-5xl text-heading mb-4">
             EduPulseX vs <span className="bg-gradient-to-r from-blue-400 to-cyan-400 bg-clip-text text-transparent">Traditional Learning</span>
           </h2>
-          <p className="text-lg text-slate-400 max-w-2xl mx-auto">
+          <p className="text-lg text-text-muted max-w-2xl mx-auto">
             See why 10,000+ students choose our modern, AI-powered approach
           </p>
         </motion.div>
@@ -86,22 +86,22 @@ export function ComparisonSection() {
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="bg-slate-800/30 backdrop-blur-sm border border-slate-700 rounded-3xl overflow-hidden"
+          className="bg-surface backdrop-blur-sm border border-surface-border rounded-3xl overflow-hidden"
         >
           {/* Header */}
-          <div className="grid grid-cols-3 bg-slate-800/50 border-b border-slate-700">
+          <div className="grid grid-cols-3 bg-surface border-b border-surface-border">
             <div className="p-6">
-              <h3 className="text-lg text-white">Features</h3>
+              <h3 className="text-lg text-heading">Features</h3>
             </div>
-            <div className="p-6 border-l border-slate-700">
+            <div className="p-6 border-l border-surface-border">
               <div className="flex items-center gap-2">
-                <span className="text-lg text-slate-400">Traditional</span>
+                <span className="text-lg text-text-muted">Traditional</span>
                 <span className="text-2xl">📚</span>
               </div>
             </div>
-            <div className="p-6 border-l border-slate-700 bg-gradient-to-br from-blue-600/10 to-cyan-500/10 relative">
+            <div className="p-6 border-l border-surface-border bg-gradient-to-br from-blue-600/10 to-cyan-500/10 relative">
               <div className="flex items-center gap-2">
-                <span className="text-lg text-white">EduPulseX</span>
+                <span className="text-lg text-heading">EduPulseX</span>
                 <Zap className="w-5 h-5 text-cyan-400" />
               </div>
               {/* Badge */}
@@ -120,15 +120,15 @@ export function ComparisonSection() {
                 whileInView={{ opacity: 1, x: 0 }}
                 transition={{ delay: index * 0.05 }}
                 viewport={{ once: true }}
-                className="grid grid-cols-3 hover:bg-slate-800/30 transition-colors"
+                className="grid grid-cols-3 hover:bg-surface transition-colors"
               >
                 {/* Feature name */}
                 <div className="p-6">
-                  <p className="text-sm text-slate-300">{item.feature}</p>
+                  <p className="text-sm text-text-secondary">{item.feature}</p>
                 </div>
 
                 {/* Traditional column */}
-                <div className="p-6 border-l border-slate-700">
+                <div className="p-6 border-l border-surface-border">
                   <div className="flex items-center gap-2">
                     {item.traditional === false ? (
                       <>
@@ -145,13 +145,13 @@ export function ComparisonSection() {
                         <span className="text-sm text-green-400">Available</span>
                       </>
                     ) : (
-                      <span className="text-sm text-slate-400">{item.traditional}</span>
+                      <span className="text-sm text-text-muted">{item.traditional}</span>
                     )}
                   </div>
                 </div>
 
                 {/* EduPulseX column */}
-                <div className="p-6 border-l border-slate-700 bg-gradient-to-br from-blue-600/5 to-cyan-500/5">
+                <div className="p-6 border-l border-surface-border bg-gradient-to-br from-blue-600/5 to-cyan-500/5">
                   <div className="flex items-center gap-2">
                     {item.edupulse === true ? (
                       <>
@@ -178,8 +178,8 @@ export function ComparisonSection() {
           <div className="bg-gradient-to-br from-blue-600/10 to-cyan-500/10 border-t border-blue-500/30 p-8">
             <div className="flex flex-col md:flex-row items-center justify-between gap-6">
               <div>
-                <h3 className="text-xl text-white mb-2">Ready to upgrade your learning?</h3>
-                <p className="text-sm text-slate-400">Join thousands of students already ahead</p>
+                <h3 className="text-xl text-heading mb-2">Ready to upgrade your learning?</h3>
+                <p className="text-sm text-text-muted">Join thousands of students already ahead</p>
               </div>
               <motion.button
                 whileHover={{ scale: 1.05 }}
@@ -211,11 +211,11 @@ export function ComparisonSection() {
               whileInView={{ opacity: 1, scale: 1 }}
               transition={{ delay: index * 0.1 }}
               viewport={{ once: true }}
-              className="bg-slate-800/50 backdrop-blur-sm border border-slate-700 rounded-2xl p-6 text-center hover:border-blue-500/50 transition-all"
+              className="bg-surface backdrop-blur-sm border border-surface-border rounded-2xl p-6 text-center hover:border-blue-500/50 transition-all"
             >
               <div className="text-4xl mb-3">{stat.icon}</div>
-              <div className="text-2xl text-white mb-1">{stat.value}</div>
-              <div className="text-sm text-slate-400">{stat.label}</div>
+              <div className="text-2xl text-heading mb-1">{stat.value}</div>
+              <div className="text-sm text-text-muted">{stat.label}</div>
             </motion.div>
           ))}
         </motion.div>

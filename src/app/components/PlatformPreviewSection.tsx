@@ -80,7 +80,7 @@ export function PlatformPreviewSection() {
   const activeFeature = features[activeTab];
 
   return (
-    <div className="py-20 bg-slate-950 relative overflow-hidden">
+    <div className="py-20 bg-page-bg relative overflow-hidden">
       {/* Background effects */}
       <div className="absolute inset-0">
         <div className="absolute top-0 right-1/4 w-[500px] h-[500px] bg-blue-600/10 rounded-full blur-3xl" />
@@ -100,10 +100,10 @@ export function PlatformPreviewSection() {
           <div className="inline-block px-4 py-2 bg-blue-600/10 border border-blue-500/30 text-blue-400 rounded-full text-sm mb-4">
             Platform Features
           </div>
-          <h2 className="text-4xl sm:text-5xl text-white mb-4">
+          <h2 className="text-4xl sm:text-5xl text-heading mb-4">
             Experience the <span className="bg-gradient-to-r from-blue-400 to-cyan-400 bg-clip-text text-transparent">Future of Learning</span>
           </h2>
-          <p className="text-lg text-slate-400 max-w-2xl mx-auto">
+          <p className="text-lg text-text-muted max-w-2xl mx-auto">
             Powerful AI-driven tools designed to accelerate your engineering career
           </p>
         </motion.div>
@@ -121,14 +121,14 @@ export function PlatformPreviewSection() {
               className={`p-6 rounded-2xl border transition-all text-left ${
                 activeTab === feature.id
                   ? 'bg-gradient-to-br from-blue-600/20 to-cyan-500/20 border-blue-500/50 shadow-lg shadow-blue-500/20'
-                  : 'bg-slate-900/50 border-slate-800 hover:border-slate-700'
+                  : 'bg-card-bg border-card-border hover:border-surface-border'
               }`}
             >
-              <feature.icon className={`w-8 h-8 mb-3 ${activeTab === feature.id ? 'text-cyan-400' : 'text-slate-400'}`} />
-              <h3 className={`text-lg mb-2 ${activeTab === feature.id ? 'text-white' : 'text-slate-300'}`}>
+              <feature.icon className={`w-8 h-8 mb-3 ${activeTab === feature.id ? 'text-cyan-400' : 'text-text-muted'}`} />
+              <h3 className={`text-lg mb-2 ${activeTab === feature.id ? 'text-white' : 'text-text-secondary'}`}>
                 {feature.name}
               </h3>
-              <p className="text-sm text-slate-400">{feature.description}</p>
+              <p className="text-sm text-text-muted">{feature.description}</p>
             </motion.button>
           ))}
         </div>
@@ -139,14 +139,14 @@ export function PlatformPreviewSection() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.3 }}
-          className="bg-slate-900/50 backdrop-blur-sm border border-slate-800 rounded-3xl p-8 lg:p-12"
+          className="bg-card-bg backdrop-blur-sm border border-card-border rounded-3xl p-8 lg:p-12"
         >
           {/* AI Dashboard Preview */}
           {activeTab === 0 && (
             <div className="space-y-8">
               <div className="flex items-center gap-3 mb-6">
                 <Brain className="w-8 h-8 text-cyan-400" />
-                <h3 className="text-2xl text-white">{activeFeature.preview.title}</h3>
+                <h3 className="text-2xl text-heading">{activeFeature.preview.title}</h3>
               </div>
 
               {/* Stats bars */}
@@ -159,10 +159,10 @@ export function PlatformPreviewSection() {
                     transition={{ delay: index * 0.1 }}
                   >
                     <div className="flex items-center justify-between mb-2">
-                      <span className="text-sm text-slate-400">{stat.label}</span>
+                      <span className="text-sm text-text-muted">{stat.label}</span>
                       <span className="text-white">{stat.value}</span>
                     </div>
-                    <div className="h-3 bg-slate-800 rounded-full overflow-hidden">
+                    <div className="h-3 bg-surface rounded-full overflow-hidden">
                       <motion.div
                         initial={{ width: 0 }}
                         animate={{ width: `${stat.percent}%` }}
@@ -188,7 +188,7 @@ export function PlatformPreviewSection() {
                   <div className="flex-1">
                     <h4 className="text-white mb-1">{activeFeature.preview.recommendation.title}</h4>
                     <p className="text-lg text-cyan-400 mb-2">{activeFeature.preview.recommendation.course}</p>
-                    <p className="text-sm text-slate-400">{activeFeature.preview.recommendation.reason}</p>
+                    <p className="text-sm text-text-muted">{activeFeature.preview.recommendation.reason}</p>
                   </div>
                   <Zap className="w-5 h-5 text-yellow-400" />
                 </div>
@@ -201,7 +201,7 @@ export function PlatformPreviewSection() {
             <div className="space-y-8">
               <div className="flex items-center gap-3 mb-6">
                 <BookOpen className="w-8 h-8 text-cyan-400" />
-                <h3 className="text-2xl text-white">{activeFeature.preview.title}</h3>
+                <h3 className="text-2xl text-heading">{activeFeature.preview.title}</h3>
               </div>
 
               <div className="space-y-4">
@@ -216,7 +216,7 @@ export function PlatformPreviewSection() {
                         ? 'bg-green-500/5 border-green-500/30'
                         : phase.status === 'in-progress'
                         ? 'bg-blue-500/5 border-blue-500/30'
-                        : 'bg-slate-800/50 border-slate-700'
+                        : 'bg-surface border-surface-border'
                     }`}
                   >
                     <div className="flex items-center justify-between">
@@ -235,7 +235,7 @@ export function PlatformPreviewSection() {
                         <div>
                           <h4 className="text-white mb-1">{phase.name}</h4>
                           <div className="flex items-center gap-2">
-                            <div className="w-32 h-2 bg-slate-800 rounded-full overflow-hidden">
+                            <div className="w-32 h-2 bg-surface rounded-full overflow-hidden">
                               <div
                                 className={`h-full ${
                                   phase.status === 'completed' ? 'bg-green-500' : 'bg-blue-500'
@@ -243,7 +243,7 @@ export function PlatformPreviewSection() {
                                 style={{ width: `${phase.progress}%` }}
                               />
                             </div>
-                            <span className="text-sm text-slate-400">{phase.progress}%</span>
+                            <span className="text-sm text-text-muted">{phase.progress}%</span>
                           </div>
                         </div>
                       </div>
@@ -257,9 +257,9 @@ export function PlatformPreviewSection() {
                 ))}
               </div>
 
-              <div className="bg-slate-800/50 border border-slate-700 rounded-2xl p-6 mt-6">
-                <p className="text-sm text-slate-400 mb-2">Currently Learning:</p>
-                <p className="text-xl text-white">{activeFeature.preview.currentFocus}</p>
+              <div className="bg-surface border border-surface-border rounded-2xl p-6 mt-6">
+                <p className="text-sm text-text-muted mb-2">Currently Learning:</p>
+                <p className="text-xl text-heading">{activeFeature.preview.currentFocus}</p>
               </div>
             </div>
           )}
@@ -269,7 +269,7 @@ export function PlatformPreviewSection() {
             <div className="space-y-8">
               <div className="flex items-center gap-3 mb-6">
                 <Code2 className="w-8 h-8 text-cyan-400" />
-                <h3 className="text-2xl text-white">{activeFeature.preview.title}</h3>
+                <h3 className="text-2xl text-heading">{activeFeature.preview.title}</h3>
               </div>
 
               <div className="grid md:grid-cols-3 gap-6">
@@ -279,15 +279,15 @@ export function PlatformPreviewSection() {
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: index * 0.1 }}
-                    className="bg-slate-800/50 border border-slate-700 rounded-2xl p-6 hover:border-blue-500/50 transition-all"
+                    className="bg-surface border border-surface-border rounded-2xl p-6 hover:border-blue-500/50 transition-all"
                   >
                     <div className="mb-4">
                       <h4 className="text-white mb-2">{project.name}</h4>
-                      <p className="text-sm text-slate-400">{project.tech}</p>
+                      <p className="text-sm text-text-muted">{project.tech}</p>
                     </div>
                     <div className="mb-3">
                       <div className="flex items-center justify-between mb-2">
-                        <span className="text-xs text-slate-400">Progress</span>
+                        <span className="text-xs text-text-muted">Progress</span>
                         <span className="text-xs text-white">{project.progress}%</span>
                       </div>
                       <div className="h-2 bg-slate-700 rounded-full overflow-hidden">
@@ -299,7 +299,7 @@ export function PlatformPreviewSection() {
                         />
                       </div>
                     </div>
-                    <div className="flex items-center gap-2 text-xs text-slate-400">
+                    <div className="flex items-center gap-2 text-xs text-text-muted">
                       <span>⏱</span>
                       <span>{project.deadline} left</span>
                     </div>
@@ -314,7 +314,7 @@ export function PlatformPreviewSection() {
             <div className="space-y-8">
               <div className="flex items-center gap-3 mb-6">
                 <TrendingUp className="w-8 h-8 text-cyan-400" />
-                <h3 className="text-2xl text-white">{activeFeature.preview.title}</h3>
+                <h3 className="text-2xl text-heading">{activeFeature.preview.title}</h3>
               </div>
 
               <div className="grid md:grid-cols-3 gap-6">
@@ -324,10 +324,10 @@ export function PlatformPreviewSection() {
                     initial={{ opacity: 0, scale: 0.9 }}
                     animate={{ opacity: 1, scale: 1 }}
                     transition={{ delay: index * 0.1 }}
-                    className="bg-slate-800/50 border border-slate-700 rounded-2xl p-6 text-center"
+                    className="bg-surface border border-surface-border rounded-2xl p-6 text-center"
                   >
-                    <p className="text-sm text-slate-400 mb-2">{metric.label}</p>
-                    <p className="text-3xl text-white mb-2">{metric.value}</p>
+                    <p className="text-sm text-text-muted mb-2">{metric.label}</p>
+                    <p className="text-3xl text-heading mb-2">{metric.value}</p>
                     <div className={`inline-block px-3 py-1 rounded-full text-xs ${
                       metric.status === 'excellent'
                         ? 'bg-green-500/20 text-green-400'
@@ -349,19 +349,19 @@ export function PlatformPreviewSection() {
               >
                 <div className="flex items-center gap-4 mb-4">
                   <Award className="w-8 h-8 text-cyan-400" />
-                  <h4 className="text-xl text-white">Next Interview</h4>
+                  <h4 className="text-xl text-heading">Next Interview</h4>
                 </div>
                 <div className="grid md:grid-cols-3 gap-6">
                   <div>
-                    <p className="text-sm text-slate-400 mb-1">Company</p>
-                    <p className="text-lg text-white">{activeFeature.preview.nextInterview.company}</p>
+                    <p className="text-sm text-text-muted mb-1">Company</p>
+                    <p className="text-lg text-heading">{activeFeature.preview.nextInterview.company}</p>
                   </div>
                   <div>
-                    <p className="text-sm text-slate-400 mb-1">Role</p>
-                    <p className="text-lg text-white">{activeFeature.preview.nextInterview.role}</p>
+                    <p className="text-sm text-text-muted mb-1">Role</p>
+                    <p className="text-lg text-heading">{activeFeature.preview.nextInterview.role}</p>
                   </div>
                   <div>
-                    <p className="text-sm text-slate-400 mb-1">Scheduled</p>
+                    <p className="text-sm text-text-muted mb-1">Scheduled</p>
                     <p className="text-lg text-cyan-400">{activeFeature.preview.nextInterview.date}</p>
                   </div>
                 </div>

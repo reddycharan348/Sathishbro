@@ -364,10 +364,10 @@ export const CoursesSection = memo(function CoursesSection() {
             <Sparkles className="w-4 h-4 shrink-0" />
             <span>12-Week Intensive Programs — All Engineering Branches</span>
           </div>
-          <h2 className="text-4xl sm:text-5xl text-white mb-4 bg-gradient-to-r from-blue-400 to-cyan-400 bg-clip-text text-transparent tracking-tight">
+          <h2 className="text-4xl sm:text-5xl text-heading mb-4 bg-gradient-to-r from-blue-400 to-cyan-400 bg-clip-text text-transparent tracking-tight">
             Industry-Ready Courses
           </h2>
-          <p className="text-base text-slate-400 max-w-2xl mx-auto leading-7">
+          <p className="text-base text-text-muted max-w-2xl mx-auto leading-7">
             NPTEL-quality academics combined with live projects, expert mentorship and guaranteed
             placement preparation — designed for every engineering branch.
           </p>
@@ -379,9 +379,9 @@ export const CoursesSection = memo(function CoursesSection() {
           {PLATFORM_FEATURES.map((f, i) => (
             <motion.div key={i} initial={{ opacity: 0, scale: 0.85 }} whileInView={{ opacity: 1, scale: 1 }}
               transition={{ delay: i * 0.07 }} viewport={{ once: true }} whileHover={{ y: -3 }}
-              className="flex items-center gap-2 px-4 py-2.5 bg-slate-900/60 border border-slate-800 rounded-xl hover:border-blue-500/40 hover:shadow-lg hover:shadow-blue-500/10 transition-all cursor-default">
+              className="flex items-center gap-2 px-4 py-2.5 bg-card-bg border border-card-border rounded-xl hover:border-blue-500/40 hover:shadow-lg hover:shadow-blue-500/10 transition-all cursor-default">
               <f.icon className="w-4 h-4 text-blue-400 shrink-0" />
-              <span className="text-sm text-slate-300 whitespace-nowrap">{f.label}</span>
+              <span className="text-sm text-text-secondary whitespace-nowrap">{f.label}</span>
             </motion.div>
           ))}
         </motion.div>
@@ -397,9 +397,9 @@ export const CoursesSection = memo(function CoursesSection() {
           ] as const).map((s, i) => (
             <motion.div key={i} initial={{ opacity: 0, scale: 0.9 }} whileInView={{ opacity: 1, scale: 1 }}
               transition={{ delay: i * 0.08 }} viewport={{ once: true }} whileHover={{ y: -4 }}
-              className="bg-slate-900/70 border border-slate-800 rounded-2xl p-5 text-center hover:border-blue-500/40 hover:shadow-lg hover:shadow-blue-500/10 transition-all">
-              <div className="text-2xl text-white bg-gradient-to-r from-blue-400 to-cyan-400 bg-clip-text text-transparent mb-1">{s.value}</div>
-              <div className="text-sm text-slate-300 mb-0.5">{s.label}</div>
+              className="bg-card-bg border border-card-border rounded-2xl p-5 text-center hover:border-blue-500/40 hover:shadow-lg hover:shadow-blue-500/10 transition-all">
+              <div className="text-2xl text-heading bg-gradient-to-r from-blue-400 to-cyan-400 bg-clip-text text-transparent mb-1">{s.value}</div>
+              <div className="text-sm text-text-secondary mb-0.5">{s.label}</div>
               <div className="text-xs text-slate-600">{s.sub}</div>
             </motion.div>
           ))}
@@ -410,9 +410,9 @@ export const CoursesSection = memo(function CoursesSection() {
           className="mb-12">
           <div className="flex items-center gap-2 mb-4">
             <Flame className="w-4 h-4 text-orange-400" />
-            <span className="text-sm text-slate-400">Featured Course</span>
+            <span className="text-sm text-text-muted">Featured Course</span>
           </div>
-          <div className="relative bg-slate-900/80 border border-blue-500/40 rounded-2xl overflow-hidden shadow-2xl shadow-blue-900/20 hover:shadow-blue-900/40 transition-all group">
+          <div className="relative bg-card-bg border border-blue-500/40 rounded-2xl overflow-hidden shadow-2xl shadow-blue-900/20 hover:shadow-blue-900/40 transition-all group">
             <div className="grid md:grid-cols-5">
               {/* image side */}
               <div className="md:col-span-2 relative h-56 md:h-auto overflow-hidden">
@@ -437,15 +437,15 @@ export const CoursesSection = memo(function CoursesSection() {
                   <div className="flex flex-wrap items-center gap-2 mb-3">
                     <span className="text-xs px-3 py-1 bg-blue-600/15 text-blue-300 rounded-full border border-blue-500/20">{featured.branch}</span>
                     <LevelBadge level={featured.level} />
-                    <span className="text-xs text-slate-500">{featured.duration}</span>
+                    <span className="text-xs text-text-muted">{featured.duration}</span>
                   </div>
-                  <h3 className="text-2xl text-white mb-2 leading-snug group-hover:text-blue-300 transition-colors">{featured.title}</h3>
-                  <p className="text-sm text-slate-400 mb-4 leading-relaxed">{featured.tagline}</p>
+                  <h3 className="text-2xl text-heading mb-2 leading-snug group-hover:text-blue-300 transition-colors">{featured.title}</h3>
+                  <p className="text-sm text-text-muted mb-4 leading-relaxed">{featured.tagline}</p>
 
                   {/* outcomes */}
                   <ul className="space-y-1.5 mb-5">
                     {featured.outcomes.map((o, i) => (
-                      <li key={i} className="flex items-start gap-2.5 text-sm text-slate-300">
+                      <li key={i} className="flex items-start gap-2.5 text-sm text-text-secondary">
                         <CheckCircle className="w-4 h-4 text-emerald-400 mt-0.5 shrink-0" />
                         {o}
                       </li>
@@ -460,13 +460,13 @@ export const CoursesSection = memo(function CoursesSection() {
                   </div>
                 </div>
 
-                <div className="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-slate-800">
+                <div className="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-card-border">
                   <div className="flex flex-wrap items-center gap-4">
                     <div className="flex items-center gap-1.5">
                       <StarRating rating={featured.rating} />
                       <span className="text-sm text-amber-400">{featured.rating}</span>
                     </div>
-                    <div className="flex items-center gap-1.5 text-xs text-slate-500">
+                    <div className="flex items-center gap-1.5 text-xs text-text-muted">
                       <Play className="w-3.5 h-3.5" />
                       {featured.lectures} lectures
                     </div>
@@ -489,13 +489,13 @@ export const CoursesSection = memo(function CoursesSection() {
           {/* search + view toggle */}
           <div className="flex flex-col sm:flex-row gap-3">
             <div className="relative flex-1">
-              <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-500" />
+              <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-text-muted" />
               <input type="text" value={searchQuery} onChange={e => setSearchQuery(e.target.value)}
                 placeholder="Search by course, skill or technology…"
-                className="w-full pl-11 pr-4 py-3 bg-slate-800/70 border border-slate-700 rounded-xl text-slate-300 placeholder-slate-500 focus:outline-none focus:border-blue-500 focus:bg-slate-800 text-sm transition-all" />
+                className="w-full pl-11 pr-4 py-3 bg-surface border border-surface-border rounded-xl text-text-secondary placeholder-slate-500 focus:outline-none focus:border-blue-500 focus:bg-surface text-sm transition-all" />
               {searchQuery && (
                 <button onClick={() => setSearchQuery('')} className="absolute right-4 top-1/2 -translate-y-1/2">
-                  <X className="w-4 h-4 text-slate-500 hover:text-white transition-colors" />
+                  <X className="w-4 h-4 text-text-muted hover:text-white transition-colors" />
                 </button>
               )}
             </div>
@@ -506,17 +506,17 @@ export const CoursesSection = memo(function CoursesSection() {
                   className={`px-3.5 py-3 rounded-xl text-xs whitespace-nowrap transition-all ${
                     activeLevel === l
                       ? 'bg-blue-600 text-white shadow-lg shadow-blue-500/25'
-                      : 'bg-slate-800/70 text-slate-400 border border-slate-700 hover:border-blue-500/40 hover:text-white'
+                      : 'bg-surface text-text-muted border border-surface-border hover:border-blue-500/40 hover:text-white'
                   }`}>
                   {l}
                 </button>
               ))}
             </div>
             {/* view toggle */}
-            <div className="flex gap-1 bg-slate-800/70 border border-slate-700 rounded-xl p-1">
+            <div className="flex gap-1 bg-surface border border-surface-border rounded-xl p-1">
               {([['grid', LayoutGrid], ['list', List]] as const).map(([mode, Icon]) => (
                 <button key={mode} onClick={() => setViewMode(mode)}
-                  className={`p-2 rounded-lg transition-all ${viewMode === mode ? 'bg-blue-600 text-white' : 'text-slate-500 hover:text-white'}`}>
+                  className={`p-2 rounded-lg transition-all ${viewMode === mode ? 'bg-blue-600 text-white' : 'text-text-muted hover:text-white'}`}>
                   <Icon className="w-4 h-4" />
                 </button>
               ))}
@@ -530,10 +530,10 @@ export const CoursesSection = memo(function CoursesSection() {
                 className={`flex items-center gap-2 px-4 py-2 rounded-xl text-sm transition-all ${
                   activeCategory === cat.id
                     ? 'bg-gradient-to-r from-blue-600 to-cyan-500 text-white shadow-lg shadow-blue-500/20'
-                    : 'bg-slate-800/70 text-slate-300 border border-slate-700 hover:border-blue-500/40 hover:text-white'
+                    : 'bg-surface text-text-secondary border border-surface-border hover:border-blue-500/40 hover:text-white'
                 }`}>
                 {cat.label}
-                <span className={`text-xs px-1.5 py-0.5 rounded-full ${activeCategory === cat.id ? 'bg-white/20 text-white' : 'bg-slate-700 text-slate-500'}`}>
+                <span className={`text-xs px-1.5 py-0.5 rounded-full ${activeCategory === cat.id ? 'bg-white/20 text-white' : 'bg-slate-700 text-text-muted'}`}>
                   {cat.count}
                 </span>
               </button>
@@ -542,13 +542,13 @@ export const CoursesSection = memo(function CoursesSection() {
 
           {/* results count */}
           <div className="flex items-center justify-between">
-            <p className="text-xs text-slate-500">
+            <p className="text-xs text-text-muted">
               Showing <span className="text-blue-400">{filtered.length}</span> of {courses.length} courses
               {searchQuery && <> for "<span className="text-white">{searchQuery}</span>"</>}
             </p>
             {(activeCategory !== 'all' || activeLevel !== 'All Levels' || searchQuery) && (
               <button onClick={() => { setActiveCategory('all'); setActiveLevel('All Levels'); setSearchQuery(''); }}
-                className="text-xs text-slate-500 hover:text-blue-400 transition-colors">
+                className="text-xs text-text-muted hover:text-blue-400 transition-colors">
                 Clear filters ×
               </button>
             )}
@@ -561,7 +561,7 @@ export const CoursesSection = memo(function CoursesSection() {
             <motion.div key="empty" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
               className="py-24 text-center">
               <Search className="w-14 h-14 mx-auto mb-4 text-slate-700" />
-              <p className="text-base text-slate-500 mb-2">No courses match your search.</p>
+              <p className="text-base text-text-muted mb-2">No courses match your search.</p>
               <button onClick={() => { setActiveCategory('all'); setActiveLevel('All Levels'); setSearchQuery(''); }}
                 className="text-sm text-blue-400 hover:underline">Clear all filters</button>
             </motion.div>
@@ -592,8 +592,8 @@ export const CoursesSection = memo(function CoursesSection() {
             <Target className="w-3.5 h-3.5" />
             Not sure which course to pick?
           </div>
-          <h3 className="text-3xl text-white mb-3">Talk to a Career Counsellor</h3>
-          <p className="text-slate-400 max-w-xl mx-auto mb-8 leading-relaxed text-sm">
+          <h3 className="text-3xl text-heading mb-3">Talk to a Career Counsellor</h3>
+          <p className="text-text-muted max-w-xl mx-auto mb-8 leading-relaxed text-sm">
             Our engineering experts will help you pick the right course based on your branch,
             current skill level and career goals — completely free.
           </p>
@@ -601,7 +601,7 @@ export const CoursesSection = memo(function CoursesSection() {
             <button className="px-8 py-4 bg-gradient-to-r from-blue-600 to-cyan-500 text-white rounded-xl text-sm hover:shadow-2xl hover:shadow-blue-500/30 transition-all hover:scale-105 flex items-center gap-2">
               <BookOpen className="w-4 h-4" /> Book Free Counselling
             </button>
-            <button className="px-8 py-4 bg-slate-800/70 border border-slate-700 text-slate-300 rounded-xl text-sm hover:border-blue-500/40 hover:text-white transition-all flex items-center gap-2">
+            <button className="px-8 py-4 bg-surface border border-surface-border text-text-secondary rounded-xl text-sm hover:border-blue-500/40 hover:text-white transition-all flex items-center gap-2">
               <ArrowRight className="w-4 h-4" /> View All 12 Courses
             </button>
           </div>
@@ -626,8 +626,8 @@ function CourseGridCard({ course, idx, isExpanded, onExpand, onEnroll }:
   return (
     <motion.div initial={{ opacity: 0, y: 28 }} whileInView={{ opacity: 1, y: 0 }}
       transition={{ delay: idx * 0.07, type: 'spring', stiffness: 100 }} viewport={{ once: true }}>
-      <div className={`group h-full flex flex-col bg-slate-900/60 border rounded-2xl overflow-hidden transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl hover:shadow-blue-500/10 ${
-        isExpanded ? 'border-blue-500/60 shadow-xl shadow-blue-900/20' : 'border-slate-800 hover:border-blue-500/40'
+      <div className={`group h-full flex flex-col bg-card-bg border rounded-2xl overflow-hidden transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl hover:shadow-blue-500/10 ${
+        isExpanded ? 'border-blue-500/60 shadow-xl shadow-blue-900/20' : 'border-card-border hover:border-blue-500/40'
       }`}>
 
         {/* ── card image / header ── */}
@@ -666,29 +666,29 @@ function CourseGridCard({ course, idx, isExpanded, onExpand, onEnroll }:
           {/* level + duration row */}
           <div className="flex items-center justify-between mb-3">
             <LevelBadge level={course.level} />
-            <div className="flex items-center gap-1.5 text-xs text-slate-500">
+            <div className="flex items-center gap-1.5 text-xs text-text-muted">
               <Clock className="w-3.5 h-3.5" />
               {course.duration}
             </div>
           </div>
 
           {/* title */}
-          <h3 className="text-base text-white leading-snug mb-1.5 group-hover:text-blue-300 transition-colors">
+          <h3 className="text-base text-heading leading-snug mb-1.5 group-hover:text-blue-300 transition-colors">
             {course.title}
           </h3>
 
           {/* tagline */}
-          <p className="text-xs text-slate-500 leading-relaxed mb-4 line-clamp-2">
+          <p className="text-xs text-text-muted leading-relaxed mb-4 line-clamp-2">
             {course.tagline}
           </p>
 
           {/* ── stats bar ── */}
-          <div className="grid grid-cols-2 gap-0 border border-slate-800 rounded-xl overflow-hidden mb-4">
+          <div className="grid grid-cols-2 gap-0 border border-card-border rounded-xl overflow-hidden mb-4">
             {([
               { icon: Play, val: `${course.lectures}`, sub: 'Lectures' },
               { icon: Code, val: `${course.projects}`, sub: 'Projects' },
             ] as const).map((s, i) => (
-              <div key={i} className={`flex flex-col items-center py-2.5 ${i < 1 ? 'border-r border-slate-800' : ''} bg-slate-800/30`}>
+              <div key={i} className={`flex flex-col items-center py-2.5 ${i < 1 ? 'border-r border-card-border' : ''} bg-surface`}>
                 <s.icon className="w-3.5 h-3.5 text-blue-400 mb-1" />
                 <span className="text-sm text-white">{s.val}</span>
                 <span className="text-xs text-slate-600">{s.sub}</span>
@@ -702,7 +702,7 @@ function CourseGridCard({ course, idx, isExpanded, onExpand, onEnroll }:
               <span key={i} className="text-xs px-2.5 py-1 bg-blue-600/10 text-blue-300 rounded-full border border-blue-500/15">{s}</span>
             ))}
             {course.skills.length > 4 && (
-              <span className="text-xs px-2.5 py-1 bg-slate-800 text-slate-500 rounded-full border border-slate-700">+{course.skills.length - 4}</span>
+              <span className="text-xs px-2.5 py-1 bg-surface text-text-muted rounded-full border border-surface-border">+{course.skills.length - 4}</span>
             )}
           </div>
 
@@ -712,22 +712,22 @@ function CourseGridCard({ course, idx, isExpanded, onExpand, onEnroll }:
               <motion.div initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: 'auto' }}
                 exit={{ opacity: 0, height: 0 }} transition={{ duration: 0.25 }}
                 className="overflow-hidden mb-4">
-                <div className="bg-slate-800/40 border border-slate-700/60 rounded-xl p-4">
-                  <p className="text-xs text-slate-400 mb-3">What you will learn</p>
+                <div className="bg-surface border border-surface-border rounded-xl p-4">
+                  <p className="text-xs text-text-muted mb-3">What you will learn</p>
                   <ul className="space-y-2">
                     {course.outcomes.map((o, i) => (
-                      <li key={i} className="flex items-start gap-2 text-xs text-slate-300">
+                      <li key={i} className="flex items-start gap-2 text-xs text-text-secondary">
                         <BadgeCheck className="w-3.5 h-3.5 text-emerald-400 mt-0.5 shrink-0" />
                         {o}
                       </li>
                     ))}
                   </ul>
-                  <div className="mt-3 pt-3 border-t border-slate-700/60 flex items-center justify-between">
-                    <div className="flex items-center gap-1.5 text-xs text-slate-400">
+                  <div className="mt-3 pt-3 border-t border-surface-border flex items-center justify-between">
+                    <div className="flex items-center gap-1.5 text-xs text-text-muted">
                       <TrendingUp className="w-3.5 h-3.5 text-cyan-400" />
                       Avg Salary: <span className="text-cyan-400">{course.salary}</span>
                     </div>
-                    <div className="flex items-center gap-1 text-xs text-slate-500">
+                    <div className="flex items-center gap-1 text-xs text-text-muted">
                       <GraduationCap className="w-3.5 h-3.5" />
                       Certificate Included
                     </div>
@@ -738,7 +738,7 @@ function CourseGridCard({ course, idx, isExpanded, onExpand, onEnroll }:
           </AnimatePresence>
 
           {/* ── divider ── */}
-          <div className="border-t border-slate-800 mb-4" />
+          <div className="border-t border-card-border mb-4" />
 
           {/* instructor */}
           <div className="flex items-center gap-2.5 mb-4">
@@ -746,8 +746,8 @@ function CourseGridCard({ course, idx, isExpanded, onExpand, onEnroll }:
               {course.instructor.name.charAt(0)}
             </div>
             <div className="min-w-0 flex-1">
-              <div className="text-sm text-slate-200 truncate">{course.instructor.name}</div>
-              <div className="text-xs text-slate-500 truncate">{course.instructor.role}</div>
+              <div className="text-sm text-heading truncate">{course.instructor.name}</div>
+              <div className="text-xs text-text-muted truncate">{course.instructor.role}</div>
             </div>
             <div className="flex items-center gap-1.5">
               <StarRating rating={course.rating} />
@@ -764,7 +764,7 @@ function CourseGridCard({ course, idx, isExpanded, onExpand, onEnroll }:
               className={`px-3.5 py-3 rounded-xl border text-sm transition-all ${
                 isExpanded
                   ? 'border-blue-500/40 bg-blue-600/15 text-blue-400'
-                  : 'border-slate-700 bg-slate-800/50 text-slate-400 hover:border-blue-500/40 hover:text-white'
+                  : 'border-surface-border bg-surface text-text-muted hover:border-blue-500/40 hover:text-white'
               }`}>
               <ChevronRight className={`w-4 h-4 transition-transform ${isExpanded ? 'rotate-90' : ''}`} />
             </button>
@@ -785,7 +785,7 @@ function CourseListRow({ course, idx, onEnroll }:
   return (
     <motion.div initial={{ opacity: 0, x: -20 }} whileInView={{ opacity: 1, x: 0 }}
       transition={{ delay: idx * 0.05 }} viewport={{ once: true }}>
-      <div className="group flex flex-col sm:flex-row items-start gap-5 bg-slate-900/60 border border-slate-800 rounded-2xl p-5 hover:border-blue-500/40 hover:shadow-xl hover:shadow-blue-500/10 transition-all hover:-translate-y-0.5">
+      <div className="group flex flex-col sm:flex-row items-start gap-5 bg-card-bg border border-card-border rounded-2xl p-5 hover:border-blue-500/40 hover:shadow-xl hover:shadow-blue-500/10 transition-all hover:-translate-y-0.5">
 
         {/* thumbnail */}
         <div className="relative w-full sm:w-36 h-28 sm:h-24 rounded-xl overflow-hidden shrink-0">
@@ -807,9 +807,9 @@ function CourseListRow({ course, idx, onEnroll }:
             <span className="text-xs px-2.5 py-0.5 bg-blue-600/10 text-blue-300 rounded-full border border-blue-500/15">{course.branch}</span>
             <LevelBadge level={course.level} />
           </div>
-          <h3 className="text-base text-white mb-1 group-hover:text-blue-300 transition-colors">{course.title}</h3>
-          <p className="text-xs text-slate-500 mb-3 leading-relaxed line-clamp-1">{course.tagline}</p>
-          <div className="flex flex-wrap items-center gap-4 text-xs text-slate-500">
+          <h3 className="text-base text-heading mb-1 group-hover:text-blue-300 transition-colors">{course.title}</h3>
+          <p className="text-xs text-text-muted mb-3 leading-relaxed line-clamp-1">{course.tagline}</p>
+          <div className="flex flex-wrap items-center gap-4 text-xs text-text-muted">
             <div className="flex items-center gap-1.5">
               <StarRating rating={course.rating} />
               <span className="text-amber-400">{course.rating}</span>
@@ -826,7 +826,7 @@ function CourseListRow({ course, idx, onEnroll }:
             className={`flex-1 sm:flex-none px-6 py-3 bg-gradient-to-r ${course.gradient} text-white rounded-xl text-sm hover:shadow-lg hover:shadow-blue-500/20 transition-all hover:scale-105 flex items-center justify-center gap-2`}>
             <Play className="w-3.5 h-3.5" /> Enroll
           </button>
-          <button className="flex-1 sm:flex-none px-6 py-3 bg-slate-800/60 border border-slate-700 text-slate-400 rounded-xl text-sm hover:border-blue-500/40 hover:text-white transition-all flex items-center justify-center gap-2">
+          <button className="flex-1 sm:flex-none px-6 py-3 bg-surface border border-surface-border text-text-muted rounded-xl text-sm hover:border-blue-500/40 hover:text-white transition-all flex items-center justify-center gap-2">
             <Bookmark className="w-3.5 h-3.5" /> Save
           </button>
         </div>

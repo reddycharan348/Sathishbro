@@ -73,7 +73,7 @@ export function InteractiveDemoSection() {
   ];
 
   return (
-    <div className="py-20 bg-slate-950 relative overflow-hidden">
+    <div className="py-20 bg-page-bg relative overflow-hidden">
       {/* Background effects */}
       <div className="absolute inset-0">
         <div className="absolute top-0 right-0 w-96 h-96 bg-blue-600/5 rounded-full blur-3xl animate-pulse" />
@@ -92,10 +92,10 @@ export function InteractiveDemoSection() {
             <Sparkles className="w-4 h-4" />
             Interactive Demo
           </div>
-          <h2 className="text-4xl sm:text-5xl text-white mb-4 bg-gradient-to-r from-blue-400 to-cyan-400 bg-clip-text text-transparent">
+          <h2 className="text-4xl sm:text-5xl text-heading mb-4 bg-gradient-to-r from-blue-400 to-cyan-400 bg-clip-text text-transparent">
             Experience the Platform
           </h2>
-          <p className="text-lg text-slate-400 max-w-2xl mx-auto">
+          <p className="text-lg text-text-muted max-w-2xl mx-auto">
             Explore our key features and see how EduPulseX makes learning engaging and effective
             with cutting-edge technology and industry-proven methodologies.
           </p>
@@ -112,7 +112,7 @@ export function InteractiveDemoSection() {
               className={`px-6 py-3 rounded-xl border transition-all flex items-center gap-2 ${
                 activeTab === index
                   ? 'bg-gradient-to-r from-blue-600 to-cyan-500 border-blue-500 text-white shadow-lg shadow-blue-500/50'
-                  : 'bg-slate-900/50 border-slate-800 text-slate-400 hover:border-blue-500/50'
+                  : 'bg-card-bg border-card-border text-text-muted hover:border-blue-500/50'
               }`}
             >
               <tab.icon className="w-5 h-5" />
@@ -137,11 +137,11 @@ export function InteractiveDemoSection() {
                 {tabs[activeTab].image}
               </div>
 
-              <h3 className="text-3xl text-white">
+              <h3 className="text-3xl text-heading">
                 {tabs[activeTab].title}
               </h3>
 
-              <p className="text-lg text-slate-400 leading-relaxed">
+              <p className="text-lg text-text-muted leading-relaxed">
                 {tabs[activeTab].description}
               </p>
 
@@ -152,7 +152,7 @@ export function InteractiveDemoSection() {
                     initial={{ opacity: 0, x: -20 }}
                     animate={{ opacity: 1, x: 0 }}
                     transition={{ delay: index * 0.1 }}
-                    className="flex items-center gap-3 text-slate-300"
+                    className="flex items-center gap-3 text-text-secondary"
                   >
                     <div className={`w-6 h-6 rounded-full bg-gradient-to-br ${tabs[activeTab].color} flex items-center justify-center flex-shrink-0`}>
                       <ChevronRight className="w-4 h-4 text-white" />
@@ -176,18 +176,18 @@ export function InteractiveDemoSection() {
               <motion.div
                 initial={{ opacity: 0, scale: 0.9, rotateY: -10 }}
                 animate={{ opacity: 1, scale: 1, rotateY: 0 }}
-                className="bg-slate-900/50 backdrop-blur-sm border border-slate-800 rounded-2xl p-8 shadow-2xl"
+                className="bg-card-bg backdrop-blur-sm border border-card-border rounded-2xl p-8 shadow-2xl"
               >
                 {/* Mock interface */}
                 <div className="space-y-4">
                   {/* Header bar */}
-                  <div className="flex items-center justify-between pb-4 border-b border-slate-800">
+                  <div className="flex items-center justify-between pb-4 border-b border-card-border">
                     <div className="flex gap-2">
                       <div className="w-3 h-3 rounded-full bg-red-500" />
                       <div className="w-3 h-3 rounded-full bg-amber-500" />
                       <div className="w-3 h-3 rounded-full bg-green-500" />
                     </div>
-                    <div className="text-xs text-slate-500">EduPulseX Dashboard</div>
+                    <div className="text-xs text-text-muted">EduPulseX Dashboard</div>
                   </div>
 
                   {/* Content boxes */}
@@ -203,7 +203,7 @@ export function InteractiveDemoSection() {
 
                   {/* Progress bar */}
                   <div className="pt-4">
-                    <div className="h-2 bg-slate-800 rounded-full overflow-hidden">
+                    <div className="h-2 bg-surface rounded-full overflow-hidden">
                       <motion.div
                         initial={{ width: '0%' }}
                         animate={{ width: '75%' }}

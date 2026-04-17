@@ -149,12 +149,12 @@ export function EnrollmentModal({ isOpen, onClose, courseName, coursePrice }: En
 
   return (
     <Dialog open={isOpen} onOpenChange={handleClose}>
-      <DialogContent className="sm:max-w-[500px] bg-slate-900 border-slate-800 text-white">
+      <DialogContent className="sm:max-w-[500px] bg-surface border-card-border text-white">
         <DialogHeader>
           <DialogTitle className="text-2xl bg-gradient-to-r from-blue-400 to-cyan-400 bg-clip-text text-transparent">
             Enroll in {courseName}
           </DialogTitle>
-          <DialogDescription className="text-slate-400">
+          <DialogDescription className="text-text-muted">
             Fill in your details to enroll in this course at {coursePrice}
           </DialogDescription>
         </DialogHeader>
@@ -175,13 +175,13 @@ export function EnrollmentModal({ isOpen, onClose, courseName, coursePrice }: En
               >
                 <CheckCircle className="w-8 h-8 text-green-400" />
               </motion.div>
-              <h3 className="text-xl text-white mb-2">Enrollment Successful!</h3>
-              <p className="text-slate-400">We'll contact you soon with course details.</p>
+              <h3 className="text-xl text-heading mb-2">Enrollment Successful!</h3>
+              <p className="text-text-muted">We'll contact you soon with course details.</p>
             </motion.div>
           ) : (
             <form onSubmit={handleSubmit} className="space-y-4">
               <div className="space-y-2">
-                <Label htmlFor="name" className="text-slate-300">
+                <Label htmlFor="name" className="text-text-secondary">
                   Full Name *
                 </Label>
                 <Input
@@ -191,12 +191,12 @@ export function EnrollmentModal({ isOpen, onClose, courseName, coursePrice }: En
                   onChange={handleInputChange}
                   required
                   placeholder="Enter your full name"
-                  className="bg-slate-800 border-slate-700 text-white placeholder:text-slate-500 focus:border-blue-500"
+                  className="bg-surface border-surface-border text-white placeholder:text-text-muted focus:border-blue-500"
                 />
               </div>
 
               <div className="space-y-2">
-                <Label htmlFor="gmail" className="text-slate-300">
+                <Label htmlFor="gmail" className="text-text-secondary">
                   Email Address *
                 </Label>
                 <Input
@@ -207,12 +207,12 @@ export function EnrollmentModal({ isOpen, onClose, courseName, coursePrice }: En
                   onChange={handleInputChange}
                   required
                   placeholder="your.email@gmail.com"
-                  className="bg-slate-800 border-slate-700 text-white placeholder:text-slate-500 focus:border-blue-500"
+                  className="bg-surface border-surface-border text-white placeholder:text-text-muted focus:border-blue-500"
                 />
               </div>
 
               <div className="space-y-2">
-                <Label htmlFor="phoneNumber" className="text-slate-300">
+                <Label htmlFor="phoneNumber" className="text-text-secondary">
                   Phone Number *
                 </Label>
                 <Input
@@ -224,12 +224,12 @@ export function EnrollmentModal({ isOpen, onClose, courseName, coursePrice }: En
                   required
                   placeholder="+91 XXXXXXXXXX"
                   pattern="[0-9+\s-()]+"
-                  className="bg-slate-800 border-slate-700 text-white placeholder:text-slate-500 focus:border-blue-500"
+                  className="bg-surface border-surface-border text-white placeholder:text-text-muted focus:border-blue-500"
                 />
               </div>
 
               <div className="space-y-2">
-                <Label htmlFor="collegeName" className="text-slate-300">
+                <Label htmlFor="collegeName" className="text-text-secondary">
                   College Name *
                 </Label>
                 <Input
@@ -239,12 +239,12 @@ export function EnrollmentModal({ isOpen, onClose, courseName, coursePrice }: En
                   onChange={handleInputChange}
                   required
                   placeholder="Enter your college name"
-                  className="bg-slate-800 border-slate-700 text-white placeholder:text-slate-500 focus:border-blue-500"
+                  className="bg-surface border-surface-border text-white placeholder:text-text-muted focus:border-blue-500"
                 />
               </div>
 
               <div className="space-y-2">
-                <Label htmlFor="crNumber" className="text-slate-300">
+                <Label htmlFor="crNumber" className="text-text-secondary">
                   College Registration Number *
                 </Label>
                 <Input
@@ -254,12 +254,12 @@ export function EnrollmentModal({ isOpen, onClose, courseName, coursePrice }: En
                   onChange={handleInputChange}
                   required
                   placeholder="Enter your CR number"
-                  className="bg-slate-800 border-slate-700 text-white placeholder:text-slate-500 focus:border-blue-500"
+                  className="bg-surface border-surface-border text-white placeholder:text-text-muted focus:border-blue-500"
                 />
               </div>
 
               <div className="space-y-2">
-                <Label htmlFor="course" className="text-slate-300">
+                <Label htmlFor="course" className="text-text-secondary">
                   Course
                 </Label>
                 <Input
@@ -267,7 +267,7 @@ export function EnrollmentModal({ isOpen, onClose, courseName, coursePrice }: En
                   name="course"
                   value={formData.course}
                   readOnly
-                  className="bg-slate-800 border-slate-700 text-slate-400 cursor-not-allowed"
+                  className="bg-surface border-surface-border text-text-muted cursor-not-allowed"
                 />
               </div>
 
@@ -287,7 +287,7 @@ export function EnrollmentModal({ isOpen, onClose, courseName, coursePrice }: En
                   variant="outline"
                   onClick={handleClose}
                   disabled={isSubmitting}
-                  className="flex-1 bg-slate-800 border-slate-700 text-white hover:bg-slate-700"
+                  className="flex-1 bg-surface border-surface-border text-white hover:bg-slate-700"
                 >
                   Cancel
                 </Button>

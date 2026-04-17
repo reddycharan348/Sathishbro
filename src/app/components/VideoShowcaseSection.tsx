@@ -61,10 +61,10 @@ export function VideoShowcaseSection() {
             <Play className="w-4 h-4" />
             Watch & Learn
           </div>
-          <h2 className="text-4xl sm:text-5xl text-white mb-4 bg-gradient-to-r from-blue-400 to-cyan-400 bg-clip-text text-transparent">
+          <h2 className="text-4xl sm:text-5xl text-heading mb-4 bg-gradient-to-r from-blue-400 to-cyan-400 bg-clip-text text-transparent">
             See EduPulseX in Action
           </h2>
-          <p className="text-lg text-slate-400 max-w-2xl mx-auto">
+          <p className="text-lg text-text-muted max-w-2xl mx-auto">
             Discover how our platform transforms students into industry-ready professionals.
             Watch real success stories and platform walkthroughs.
           </p>
@@ -83,7 +83,7 @@ export function VideoShowcaseSection() {
               onMouseLeave={() => setHoveredVideo(null)}
               className="group relative"
             >
-              <div className="bg-slate-900/50 backdrop-blur-sm border border-slate-800 rounded-2xl overflow-hidden hover:border-blue-500/50 transition-all">
+              <div className="bg-card-bg backdrop-blur-sm border border-card-border rounded-2xl overflow-hidden hover:border-blue-500/50 transition-all">
                 {/* Thumbnail */}
                 <div className="relative h-64 overflow-hidden">
                   <motion.div
@@ -128,12 +128,12 @@ export function VideoShowcaseSection() {
 
                 {/* Content */}
                 <div className="p-6">
-                  <h3 className="text-xl text-white mb-3 group-hover:text-blue-400 transition-colors">
+                  <h3 className="text-xl text-heading mb-3 group-hover:text-blue-400 transition-colors">
                     {video.title}
                   </h3>
 
                   {/* Stats */}
-                  <div className="flex items-center justify-between text-sm text-slate-400">
+                  <div className="flex items-center justify-between text-sm text-text-muted">
                     <div className="flex items-center gap-4">
                       <div className="flex items-center gap-1">
                         <Users className="w-4 h-4" />

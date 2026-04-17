@@ -338,10 +338,10 @@ export const BranchesSection = memo(function BranchesSection() {
             <Target className="w-4 h-4" />
             All 6 Engineering Branches Covered
           </div>
-          <h2 className="text-4xl sm:text-5xl text-white mb-4 bg-gradient-to-r from-blue-400 to-cyan-400 bg-clip-text text-transparent">
+          <h2 className="text-4xl sm:text-5xl text-heading mb-4 bg-gradient-to-r from-blue-400 to-cyan-400 bg-clip-text text-transparent">
             Choose Your Engineering Path
           </h2>
-          <p className="text-lg text-slate-400 max-w-2xl mx-auto">
+          <p className="text-lg text-text-muted max-w-2xl mx-auto">
             Specialized courses, live industry projects, placement prep, and career guidance
             tailored for every engineering discipline — from CSE to Civil.
           </p>
@@ -362,12 +362,12 @@ export const BranchesSection = memo(function BranchesSection() {
               transition={{ delay: i * 0.07 }}
               viewport={{ once: true }}
               whileHover={{ scale: 1.06, y: -3 }}
-              className="bg-slate-900/60 border border-slate-800 rounded-xl p-4 text-center hover:border-blue-500/40 hover:shadow-lg hover:shadow-blue-500/10 transition-all relative overflow-hidden group"
+              className="bg-card-bg border border-card-border rounded-xl p-4 text-center hover:border-blue-500/40 hover:shadow-lg hover:shadow-blue-500/10 transition-all relative overflow-hidden group"
             >
               <div className={`absolute inset-0 bg-gradient-to-br ${stat.color} opacity-0 group-hover:opacity-10 transition-opacity`} />
               <stat.icon className="w-6 h-6 text-blue-400 mx-auto mb-2 relative z-10" />
-              <div className="text-xl text-white mb-0.5 relative z-10 bg-gradient-to-r from-blue-400 to-cyan-400 bg-clip-text text-transparent">{stat.value}</div>
-              <div className="text-xs text-slate-400 relative z-10 leading-tight">{stat.label}</div>
+              <div className="text-xl text-heading mb-0.5 relative z-10 bg-gradient-to-r from-blue-400 to-cyan-400 bg-clip-text text-transparent">{stat.value}</div>
+              <div className="text-xs text-text-muted relative z-10 leading-tight">{stat.label}</div>
             </motion.div>
           ))}
         </motion.div>
@@ -381,13 +381,13 @@ export const BranchesSection = memo(function BranchesSection() {
         >
           {/* Search */}
           <div className="relative flex-1 w-full">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-500" />
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-text-muted" />
             <input
               type="text"
               value={searchQuery}
               onChange={e => setSearchQuery(e.target.value)}
               placeholder="Search branches, skills, tools…"
-              className="w-full pl-10 pr-4 py-2.5 bg-slate-800/60 border border-slate-700 rounded-lg text-slate-300 placeholder-slate-500 focus:outline-none focus:border-blue-500/60 text-sm"
+              className="w-full pl-10 pr-4 py-2.5 bg-surface border border-surface-border rounded-lg text-text-secondary placeholder-slate-500 focus:outline-none focus:border-blue-500/60 text-sm"
             />
           </div>
 
@@ -400,7 +400,7 @@ export const BranchesSection = memo(function BranchesSection() {
                 className={`px-4 py-2 rounded-lg text-sm transition-all flex items-center gap-1.5 ${
                   filterCategory === cat.id
                     ? 'bg-gradient-to-r from-blue-600 to-cyan-500 text-white shadow-lg shadow-blue-500/30'
-                    : 'bg-slate-800/50 text-slate-300 border border-slate-700 hover:border-blue-500/50'
+                    : 'bg-surface text-text-secondary border border-surface-border hover:border-blue-500/50'
                 }`}
               >
                 <cat.icon className="w-3.5 h-3.5" />
@@ -415,7 +415,7 @@ export const BranchesSection = memo(function BranchesSection() {
             className={`px-4 py-2.5 rounded-lg text-sm flex items-center gap-2 transition-all whitespace-nowrap ${
               compareMode
                 ? 'bg-blue-600 text-white shadow-lg shadow-blue-500/30'
-                : 'bg-slate-800/50 border border-slate-700 text-slate-300 hover:border-blue-500/50'
+                : 'bg-surface border border-surface-border text-text-secondary hover:border-blue-500/50'
             }`}
           >
             <SlidersHorizontal className="w-4 h-4" />
@@ -450,7 +450,7 @@ export const BranchesSection = memo(function BranchesSection() {
             className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mb-14"
           >
             {filteredBranches.length === 0 ? (
-              <div className="col-span-3 text-center py-20 text-slate-500">
+              <div className="col-span-3 text-center py-20 text-text-muted">
                 <Search className="w-12 h-12 mx-auto mb-4 opacity-30" />
                 <p>No branches match your search. Try a different keyword.</p>
               </div>
@@ -478,7 +478,7 @@ export const BranchesSection = memo(function BranchesSection() {
                       className={`absolute top-3 right-3 z-20 w-7 h-7 rounded-full border-2 flex items-center justify-center transition-all ${
                         isSelected
                           ? 'bg-cyan-500 border-cyan-400 text-white'
-                          : 'bg-slate-800/80 border-slate-600 text-slate-400 hover:border-cyan-400'
+                          : 'bg-surface border-slate-600 text-text-muted hover:border-cyan-400'
                       }`}
                     >
                       {isSelected && <CheckCircle className="w-4 h-4" />}
@@ -501,7 +501,7 @@ export const BranchesSection = memo(function BranchesSection() {
                           <branch.icon className="w-7 h-7 text-white" />
                         </div>
                         <div>
-                          <h3 className="text-lg text-white leading-tight">{branch.title}</h3>
+                          <h3 className="text-lg text-heading leading-tight">{branch.title}</h3>
                           <p className="text-xs text-white/70 mt-0.5">{branch.description}</p>
                         </div>
                       </div>
@@ -524,7 +524,7 @@ export const BranchesSection = memo(function BranchesSection() {
                   </div>
 
                   {/* ── Tabs ── */}
-                  <div className="flex border-b border-slate-800 bg-slate-950/40">
+                  <div className="flex border-b border-card-border bg-slate-950/40">
                     {tabConfig.map(tab => (
                       <button
                         key={tab.id}
@@ -532,7 +532,7 @@ export const BranchesSection = memo(function BranchesSection() {
                         className={`flex-1 py-2 text-xs flex items-center justify-center gap-1 transition-all ${
                           activeTab === tab.id
                             ? 'text-blue-400 border-b-2 border-blue-500 bg-blue-500/5'
-                            : 'text-slate-500 hover:text-slate-300'
+                            : 'text-text-muted hover:text-text-secondary'
                         }`}
                       >
                         <tab.icon className="w-3 h-3" />
@@ -549,36 +549,36 @@ export const BranchesSection = memo(function BranchesSection() {
                       <div className="space-y-4">
                         {/* Metrics row */}
                         <div className="grid grid-cols-3 gap-2">
-                          <div className="bg-slate-900/60 rounded-lg p-2.5 text-center border border-slate-800">
+                          <div className="bg-card-bg rounded-lg p-2.5 text-center border border-card-border">
                             <div className="flex items-center justify-center gap-1 mb-0.5">
                               <TrendingUp className="w-3 h-3 text-green-400" />
                               <span className="text-xs text-green-400">{branch.demandTrend}</span>
                             </div>
-                            <div className="text-[10px] text-slate-500">YoY Demand</div>
+                            <div className="text-[10px] text-text-muted">YoY Demand</div>
                           </div>
-                          <div className="bg-slate-900/60 rounded-lg p-2.5 text-center border border-slate-800">
+                          <div className="bg-card-bg rounded-lg p-2.5 text-center border border-card-border">
                             <div className="flex items-center justify-center gap-1 mb-0.5">
                               <DollarSign className="w-3 h-3 text-cyan-400" />
                               <span className="text-xs text-cyan-400">{branch.avgPackage}</span>
                             </div>
-                            <div className="text-[10px] text-slate-500">Avg CTC</div>
+                            <div className="text-[10px] text-text-muted">Avg CTC</div>
                           </div>
-                          <div className="bg-slate-900/60 rounded-lg p-2.5 text-center border border-slate-800">
+                          <div className="bg-card-bg rounded-lg p-2.5 text-center border border-card-border">
                             <div className="flex items-center justify-center gap-1 mb-0.5">
                               <Clock className="w-3 h-3 text-amber-400" />
                               <span className="text-xs text-amber-400">{branch.learningDuration.split('–')[0]}</span>
                             </div>
-                            <div className="text-[10px] text-slate-500">Min Months</div>
+                            <div className="text-[10px] text-text-muted">Min Months</div>
                           </div>
                         </div>
 
                         {/* Placement bar */}
                         <div>
                           <div className="flex justify-between text-xs mb-1.5">
-                            <span className="text-slate-400">Placement Rate</span>
+                            <span className="text-text-muted">Placement Rate</span>
                             <span className="text-blue-400">{branch.placementRate}%</span>
                           </div>
-                          <div className="h-1.5 bg-slate-800 rounded-full overflow-hidden">
+                          <div className="h-1.5 bg-surface rounded-full overflow-hidden">
                             <motion.div
                               initial={{ width: 0 }}
                               whileInView={{ width: `${branch.placementRate}%` }}
@@ -590,13 +590,13 @@ export const BranchesSection = memo(function BranchesSection() {
                         </div>
 
                         {/* Salary growth */}
-                        <div className="bg-slate-900/40 rounded-lg p-3 border border-slate-800">
-                          <div className="text-[10px] text-slate-500 mb-2 flex items-center gap-1">
+                        <div className="bg-card-bg rounded-lg p-3 border border-card-border">
+                          <div className="text-[10px] text-text-muted mb-2 flex items-center gap-1">
                             <LineChart className="w-3 h-3" /> Salary Growth Path
                           </div>
                           {branch.salaryGrowth.map((g, i) => (
                             <div key={i} className="flex justify-between text-xs mb-1 last:mb-0">
-                              <span className="text-slate-400">{g.split(':')[0]}</span>
+                              <span className="text-text-muted">{g.split(':')[0]}</span>
                               <span className="text-green-400">{g.split(':')[1]}</span>
                             </div>
                           ))}
@@ -604,17 +604,17 @@ export const BranchesSection = memo(function BranchesSection() {
 
                         {/* Alumni highlight */}
                         <div className={`bg-gradient-to-r ${branch.color} bg-opacity-10 rounded-lg p-3 border border-blue-500/20`}>
-                          <div className="text-[10px] text-slate-400 mb-1 flex items-center gap-1">
+                          <div className="text-[10px] text-text-muted mb-1 flex items-center gap-1">
                             <Trophy className="w-3 h-3 text-amber-400" /> Alumni Success
                           </div>
                           <div className="text-sm text-white">{branch.alumniHighlight.name}</div>
-                          <div className="text-xs text-slate-300">{branch.alumniHighlight.role}</div>
+                          <div className="text-xs text-text-secondary">{branch.alumniHighlight.role}</div>
                           <div className="text-xs text-green-400 mt-0.5">Earning {branch.alumniHighlight.ctc}</div>
                         </div>
 
                         {/* Market outlook */}
                         <div className="bg-gradient-to-r from-blue-600/10 to-cyan-500/10 border border-blue-500/20 rounded-lg p-2.5">
-                          <div className="text-[10px] text-slate-500 mb-1 flex items-center gap-1">
+                          <div className="text-[10px] text-text-muted mb-1 flex items-center gap-1">
                             <BarChart className="w-3 h-3" /> Market Outlook
                           </div>
                           <p className="text-xs text-blue-300">{branch.marketOutlook}</p>
@@ -630,10 +630,10 @@ export const BranchesSection = memo(function BranchesSection() {
                           {branch.skills.map((skill, si) => (
                             <div key={si}>
                               <div className="flex justify-between text-[11px] mb-1">
-                                <span className="text-slate-300">{skill}</span>
-                                <span className="text-slate-500">{branch.skillLevels[si]}%</span>
+                                <span className="text-text-secondary">{skill}</span>
+                                <span className="text-text-muted">{branch.skillLevels[si]}%</span>
                               </div>
-                              <div className="h-1.5 bg-slate-800 rounded-full overflow-hidden">
+                              <div className="h-1.5 bg-surface rounded-full overflow-hidden">
                                 <motion.div
                                   initial={{ width: 0 }}
                                   whileInView={{ width: `${branch.skillLevels[si]}%` }}
@@ -648,7 +648,7 @@ export const BranchesSection = memo(function BranchesSection() {
 
                         {/* Trending skills */}
                         <div>
-                          <div className="text-[10px] text-slate-500 mb-2 flex items-center gap-1">
+                          <div className="text-[10px] text-text-muted mb-2 flex items-center gap-1">
                             <Flame className="w-3 h-3 text-orange-400" /> Trending Skills
                           </div>
                           <div className="flex flex-wrap gap-1.5">
@@ -662,12 +662,12 @@ export const BranchesSection = memo(function BranchesSection() {
 
                         {/* Interview topics */}
                         <div>
-                          <div className="text-[10px] text-slate-500 mb-2 flex items-center gap-1">
+                          <div className="text-[10px] text-text-muted mb-2 flex items-center gap-1">
                             <Target className="w-3 h-3" /> Interview Topics
                           </div>
                           <div className="space-y-1">
                             {branch.interviewTopics.map((t, i) => (
-                              <div key={i} className="flex items-center gap-2 text-[11px] text-slate-400">
+                              <div key={i} className="flex items-center gap-2 text-[11px] text-text-muted">
                                 <CheckCircle className="w-3 h-3 text-blue-400 shrink-0" />
                                 {t}
                               </div>
@@ -682,7 +682,7 @@ export const BranchesSection = memo(function BranchesSection() {
                       <div className="space-y-3">
                         {/* Top roles */}
                         <div>
-                          <div className="text-[10px] text-slate-500 mb-2 flex items-center gap-1">
+                          <div className="text-[10px] text-text-muted mb-2 flex items-center gap-1">
                             <Briefcase className="w-3 h-3" /> Top Job Roles
                           </div>
                           <div className="flex flex-wrap gap-1.5">
@@ -696,12 +696,12 @@ export const BranchesSection = memo(function BranchesSection() {
 
                         {/* Top companies */}
                         <div>
-                          <div className="text-[10px] text-slate-500 mb-2 flex items-center gap-1">
+                          <div className="text-[10px] text-text-muted mb-2 flex items-center gap-1">
                             <Building2 className="w-3 h-3" /> Top Recruiters
                           </div>
                           <div className="flex flex-wrap gap-1.5">
                             {branch.topCompanies.map((c, i) => (
-                              <span key={i} className="text-[11px] px-2 py-1 bg-slate-800/60 text-slate-300 rounded border border-slate-700">
+                              <span key={i} className="text-[11px] px-2 py-1 bg-surface text-text-secondary rounded border border-surface-border">
                                 {c}
                               </span>
                             ))}
@@ -710,12 +710,12 @@ export const BranchesSection = memo(function BranchesSection() {
 
                         {/* Hackathon areas */}
                         <div>
-                          <div className="text-[10px] text-slate-500 mb-2 flex items-center gap-1">
+                          <div className="text-[10px] text-text-muted mb-2 flex items-center gap-1">
                             <Rocket className="w-3 h-3" /> Hackathon Domains
                           </div>
                           <div className="flex flex-wrap gap-1.5">
                             {branch.hackathonAreas.map((h, i) => (
-                              <span key={i} className="text-[11px] px-2 py-0.5 bg-slate-800/40 text-slate-400 rounded-full border border-slate-700">
+                              <span key={i} className="text-[11px] px-2 py-0.5 bg-surface text-text-muted rounded-full border border-surface-border">
                                 {h}
                               </span>
                             ))}
@@ -724,12 +724,12 @@ export const BranchesSection = memo(function BranchesSection() {
 
                         {/* Research domains */}
                         <div>
-                          <div className="text-[10px] text-slate-500 mb-2 flex items-center gap-1">
+                          <div className="text-[10px] text-text-muted mb-2 flex items-center gap-1">
                             <Microscope className="w-3 h-3" /> Research Areas
                           </div>
                           <div className="space-y-1">
                             {branch.researchDomains.map((rd, i) => (
-                              <div key={i} className="flex items-center gap-2 text-[11px] text-slate-400">
+                              <div key={i} className="flex items-center gap-2 text-[11px] text-text-muted">
                                 <ArrowRight className="w-3 h-3 text-cyan-500 shrink-0" />
                                 {rd}
                               </div>
@@ -738,13 +738,13 @@ export const BranchesSection = memo(function BranchesSection() {
                         </div>
 
                         {/* Internship rate */}
-                        <div className="bg-slate-900/40 rounded-lg p-3 border border-slate-800 flex items-center justify-between">
+                        <div className="bg-card-bg rounded-lg p-3 border border-card-border flex items-center justify-between">
                           <div>
-                            <div className="text-[10px] text-slate-500">Internship Conversion</div>
+                            <div className="text-[10px] text-text-muted">Internship Conversion</div>
                             <div className="text-sm text-cyan-400">{branch.internshipRate}</div>
                           </div>
                           <div>
-                            <div className="text-[10px] text-slate-500">Open Job Roles</div>
+                            <div className="text-[10px] text-text-muted">Open Job Roles</div>
                             <div className="text-sm text-blue-400">{branch.jobCount}</div>
                           </div>
                         </div>
@@ -756,14 +756,14 @@ export const BranchesSection = memo(function BranchesSection() {
                       <div className="space-y-3">
                         {/* Industry tools */}
                         <div>
-                          <div className="text-[10px] text-slate-500 mb-2 flex items-center gap-1">
+                          <div className="text-[10px] text-text-muted mb-2 flex items-center gap-1">
                             <Wrench className="w-3 h-3" /> Industry Tools You'll Learn
                           </div>
                           <div className="grid grid-cols-2 gap-2">
                             {branch.industryTools.map((tool, i) => (
-                              <div key={i} className="flex items-center gap-2 bg-slate-800/40 rounded-lg p-2 border border-slate-700/50">
+                              <div key={i} className="flex items-center gap-2 bg-surface rounded-lg p-2 border border-surface-border">
                                 <div className={`w-2 h-2 rounded-full bg-gradient-to-r ${branch.color} shrink-0`} />
-                                <span className="text-[11px] text-slate-300">{tool}</span>
+                                <span className="text-[11px] text-text-secondary">{tool}</span>
                               </div>
                             ))}
                           </div>
@@ -771,14 +771,14 @@ export const BranchesSection = memo(function BranchesSection() {
 
                         {/* Certifications */}
                         <div>
-                          <div className="text-[10px] text-slate-500 mb-2 flex items-center gap-1">
+                          <div className="text-[10px] text-text-muted mb-2 flex items-center gap-1">
                             <Award className="w-3 h-3" /> Certifications You Can Earn
                           </div>
                           <div className="space-y-1.5">
                             {branch.certifications.map((cert, i) => (
                               <div key={i} className="flex items-center gap-2 bg-gradient-to-r from-blue-600/10 to-cyan-500/10 border border-blue-500/20 rounded-lg px-3 py-1.5">
                                 <BadgeCheck className="w-3.5 h-3.5 text-blue-400 shrink-0" />
-                                <span className="text-[11px] text-slate-300">{cert}</span>
+                                <span className="text-[11px] text-text-secondary">{cert}</span>
                               </div>
                             ))}
                           </div>
@@ -786,12 +786,12 @@ export const BranchesSection = memo(function BranchesSection() {
 
                         {/* Sample projects */}
                         <div>
-                          <div className="text-[10px] text-slate-500 mb-2 flex items-center gap-1">
+                          <div className="text-[10px] text-text-muted mb-2 flex items-center gap-1">
                             <Package className="w-3 h-3" /> Sample Projects
                           </div>
                           <div className="grid grid-cols-2 gap-1.5">
                             {branch.projectExamples.map((proj, i) => (
-                              <div key={i} className="bg-slate-800/40 rounded-lg p-2 border border-slate-700/40 text-[11px] text-slate-400">
+                              <div key={i} className="bg-surface rounded-lg p-2 border border-surface-border text-[11px] text-text-muted">
                                 {proj}
                               </div>
                             ))}
@@ -825,10 +825,10 @@ export const BranchesSection = memo(function BranchesSection() {
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
-            className="mb-14 bg-slate-900/80 backdrop-blur-sm border border-blue-500/30 rounded-2xl overflow-hidden"
+            className="mb-14 bg-card-bg backdrop-blur-sm border border-blue-500/30 rounded-2xl overflow-hidden"
           >
-            <div className="p-6 border-b border-slate-800">
-              <h3 className="text-xl text-white flex items-center gap-2">
+            <div className="p-6 border-b border-card-border">
+              <h3 className="text-xl text-heading flex items-center gap-2">
                 <SlidersHorizontal className="w-5 h-5 text-blue-400" />
                 Branch Comparison
               </h3>
@@ -837,7 +837,7 @@ export const BranchesSection = memo(function BranchesSection() {
               {/* Labels column */}
               <div className="p-6 space-y-5">
                 {['Placement Rate', 'Avg Package', 'Demand Trend', 'Learning Duration', 'Difficulty', 'Job Market', 'Top Role'].map(label => (
-                  <div key={label} className="h-8 flex items-center text-sm text-slate-500">{label}</div>
+                  <div key={label} className="h-8 flex items-center text-sm text-text-muted">{label}</div>
                 ))}
               </div>
               {compareList.map(idx => {
@@ -855,9 +855,9 @@ export const BranchesSection = memo(function BranchesSection() {
                       <span className="text-green-400">{b.avgPackage}</span>,
                       <span className="text-cyan-400">{b.demandTrend}</span>,
                       <span className="text-amber-400">{b.learningDuration}</span>,
-                      <span className="text-slate-300">{b.difficultyLevel}</span>,
-                      <span className="text-slate-300 text-xs">{b.jobCount} roles</span>,
-                      <span className="text-slate-300 text-xs">{b.topRoles[0]}</span>,
+                      <span className="text-text-secondary">{b.difficultyLevel}</span>,
+                      <span className="text-text-secondary text-xs">{b.jobCount} roles</span>,
+                      <span className="text-text-secondary text-xs">{b.topRoles[0]}</span>,
                     ].map((val, vi) => (
                       <div key={vi} className="h-8 flex items-center text-sm">{val}</div>
                     ))}
@@ -905,17 +905,17 @@ export const BranchesSection = memo(function BranchesSection() {
               transition={{ delay: i * 0.1 }}
               viewport={{ once: true }}
               whileHover={{ scale: 1.03, y: -4 }}
-              className="bg-gradient-to-br from-slate-900/60 to-slate-800/30 border border-slate-800 rounded-xl p-6 hover:border-blue-500/40 hover:shadow-xl hover:shadow-blue-500/15 transition-all relative overflow-hidden group"
+              className="bg-gradient-to-br from-slate-900/60 to-slate-800/30 border border-card-border rounded-xl p-6 hover:border-blue-500/40 hover:shadow-xl hover:shadow-blue-500/15 transition-all relative overflow-hidden group"
             >
               <div className={`absolute inset-0 bg-gradient-to-br ${feature.color} opacity-0 group-hover:opacity-5 transition-opacity`} />
               <div className={`inline-flex p-3 rounded-lg bg-gradient-to-br ${feature.color} mb-4 shadow-lg relative z-10`}>
                 <feature.icon className="w-6 h-6 text-white" />
               </div>
-              <h3 className="text-base text-white mb-2 relative z-10">{feature.title}</h3>
-              <p className="text-sm text-slate-400 mb-4 relative z-10">{feature.description}</p>
+              <h3 className="text-base text-heading mb-2 relative z-10">{feature.title}</h3>
+              <p className="text-sm text-text-muted mb-4 relative z-10">{feature.description}</p>
               <ul className="space-y-1 relative z-10">
                 {feature.points.map((pt, pi) => (
-                  <li key={pi} className="flex items-center gap-2 text-xs text-slate-400">
+                  <li key={pi} className="flex items-center gap-2 text-xs text-text-muted">
                     <CheckCircle className="w-3.5 h-3.5 text-blue-400 shrink-0" />
                     {pt}
                   </li>
@@ -936,10 +936,10 @@ export const BranchesSection = memo(function BranchesSection() {
             <Compass className="w-3.5 h-3.5" />
             Free Career Guidance Session
           </div>
-          <h3 className="text-3xl text-white mb-3">
+          <h3 className="text-3xl text-heading mb-3">
             Not Sure Which Branch to Choose?
           </h3>
-          <p className="text-slate-300 mb-8 max-w-xl mx-auto text-sm">
+          <p className="text-text-secondary mb-8 max-w-xl mx-auto text-sm">
             Book a free 1-on-1 counseling session with our career experts. We'll map your
             strengths and interests to the perfect engineering pathway.
           </p>
@@ -948,7 +948,7 @@ export const BranchesSection = memo(function BranchesSection() {
               <PlayCircle className="w-5 h-5" />
               Book Free Counseling
             </button>
-            <button className="px-8 py-3.5 bg-slate-800/60 border border-slate-700 text-slate-300 rounded-lg hover:bg-slate-800 hover:border-blue-500/50 transition-all flex items-center gap-2 text-sm">
+            <button className="px-8 py-3.5 bg-surface border border-surface-border text-text-secondary rounded-lg hover:bg-surface hover:border-blue-500/50 transition-all flex items-center gap-2 text-sm">
               <Download className="w-5 h-5" />
               Download Branch Guide
             </button>
@@ -971,7 +971,7 @@ export const BranchesSection = memo(function BranchesSection() {
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.92, y: 30 }}
               onClick={e => e.stopPropagation()}
-              className="bg-slate-900 rounded-2xl max-w-5xl w-full max-h-[92vh] overflow-y-auto border border-slate-800 shadow-2xl"
+              className="bg-surface rounded-2xl max-w-5xl w-full max-h-[92vh] overflow-y-auto border border-card-border shadow-2xl"
             >
               {branches[expandedBranch] && (() => {
                 const b = branches[expandedBranch];
@@ -988,7 +988,7 @@ export const BranchesSection = memo(function BranchesSection() {
                           </div>
                           <div>
                             <div className="text-sm text-white/60 mb-1">{b.hotSkillBadge}</div>
-                            <h3 className="text-3xl text-white mb-1">{b.title}</h3>
+                            <h3 className="text-3xl text-heading mb-1">{b.title}</h3>
                             <p className="text-white/75 text-sm">{b.description}</p>
                           </div>
                         </div>
@@ -1019,17 +1019,17 @@ export const BranchesSection = memo(function BranchesSection() {
 
                       {/* All Skills with bars */}
                       <div>
-                        <h4 className="text-lg text-white mb-4 flex items-center gap-2">
+                        <h4 className="text-lg text-heading mb-4 flex items-center gap-2">
                           <Lightbulb className="w-5 h-5 text-blue-400" /> Skills & Proficiency
                         </h4>
                         <div className="space-y-3">
                           {b.skills.map((skill, i) => (
                             <div key={i}>
                               <div className="flex justify-between text-xs mb-1">
-                                <span className="text-slate-300">{skill}</span>
-                                <span className="text-slate-500">{b.skillLevels[i]}%</span>
+                                <span className="text-text-secondary">{skill}</span>
+                                <span className="text-text-muted">{b.skillLevels[i]}%</span>
                               </div>
-                              <div className="h-2 bg-slate-800 rounded-full overflow-hidden">
+                              <div className="h-2 bg-surface rounded-full overflow-hidden">
                                 <motion.div
                                   initial={{ width: 0 }}
                                   animate={{ width: `${b.skillLevels[i]}%` }}
@@ -1045,22 +1045,22 @@ export const BranchesSection = memo(function BranchesSection() {
                       {/* Required + Optional */}
                       <div className="space-y-6">
                         <div>
-                          <h4 className="text-base text-white mb-3 flex items-center gap-2">
+                          <h4 className="text-base text-heading mb-3 flex items-center gap-2">
                             <Star className="w-4 h-4 text-amber-400" /> Required Skills
                           </h4>
                           <div className="grid grid-cols-2 gap-2">
                             {b.requiredSkills.map((s, i) => (
-                              <div key={i} className="bg-amber-500/10 border border-amber-500/30 rounded-lg p-2.5 text-xs text-slate-300">{s}</div>
+                              <div key={i} className="bg-amber-500/10 border border-amber-500/30 rounded-lg p-2.5 text-xs text-text-secondary">{s}</div>
                             ))}
                           </div>
                         </div>
                         <div>
-                          <h4 className="text-base text-white mb-3 flex items-center gap-2">
+                          <h4 className="text-base text-heading mb-3 flex items-center gap-2">
                             <Sparkles className="w-4 h-4 text-cyan-400" /> Optional/Bonus Skills
                           </h4>
                           <div className="grid grid-cols-2 gap-2">
                             {b.optionalSkills.map((s, i) => (
-                              <div key={i} className="bg-cyan-500/10 border border-cyan-500/30 rounded-lg p-2.5 text-xs text-slate-300">{s}</div>
+                              <div key={i} className="bg-cyan-500/10 border border-cyan-500/30 rounded-lg p-2.5 text-xs text-text-secondary">{s}</div>
                             ))}
                           </div>
                         </div>
@@ -1068,14 +1068,14 @@ export const BranchesSection = memo(function BranchesSection() {
 
                       {/* Industry Tools */}
                       <div>
-                        <h4 className="text-base text-white mb-3 flex items-center gap-2">
+                        <h4 className="text-base text-heading mb-3 flex items-center gap-2">
                           <Wrench className="w-4 h-4 text-blue-400" /> Industry Tools
                         </h4>
                         <div className="grid grid-cols-2 gap-2">
                           {b.industryTools.map((tool, i) => (
-                            <div key={i} className="flex items-center gap-2 bg-slate-800/60 rounded-lg p-2.5 border border-slate-700">
+                            <div key={i} className="flex items-center gap-2 bg-surface rounded-lg p-2.5 border border-surface-border">
                               <div className={`w-2 h-2 rounded-full bg-gradient-to-r ${b.color}`} />
-                              <span className="text-xs text-slate-300">{tool}</span>
+                              <span className="text-xs text-text-secondary">{tool}</span>
                             </div>
                           ))}
                         </div>
@@ -1083,14 +1083,14 @@ export const BranchesSection = memo(function BranchesSection() {
 
                       {/* Certifications */}
                       <div>
-                        <h4 className="text-base text-white mb-3 flex items-center gap-2">
+                        <h4 className="text-base text-heading mb-3 flex items-center gap-2">
                           <Award className="w-4 h-4 text-blue-400" /> Industry Certifications
                         </h4>
                         <div className="space-y-2">
                           {b.certifications.map((cert, i) => (
                             <div key={i} className="flex items-center gap-3 bg-gradient-to-r from-blue-600/10 to-cyan-500/10 border border-blue-500/25 rounded-lg p-3">
                               <BadgeCheck className="w-5 h-5 text-blue-400 shrink-0" />
-                              <span className="text-sm text-slate-300">{cert}</span>
+                              <span className="text-sm text-text-secondary">{cert}</span>
                             </div>
                           ))}
                         </div>
@@ -1098,7 +1098,7 @@ export const BranchesSection = memo(function BranchesSection() {
 
                       {/* Career Paths */}
                       <div>
-                        <h4 className="text-base text-white mb-3 flex items-center gap-2">
+                        <h4 className="text-base text-heading mb-3 flex items-center gap-2">
                           <Briefcase className="w-4 h-4 text-emerald-400" /> Career Paths
                         </h4>
                         <div className="grid grid-cols-2 gap-2">
@@ -1112,15 +1112,15 @@ export const BranchesSection = memo(function BranchesSection() {
 
                       {/* Projects */}
                       <div>
-                        <h4 className="text-base text-white mb-3 flex items-center gap-2">
+                        <h4 className="text-base text-heading mb-3 flex items-center gap-2">
                           <Package className="w-4 h-4 text-cyan-400" /> Sample Projects
                         </h4>
                         <div className="grid grid-cols-2 gap-2">
                           {b.projectExamples.map((proj, i) => (
-                            <div key={i} className="bg-slate-800/50 border border-slate-700 rounded-lg p-3 hover:border-blue-500/40 transition-all">
+                            <div key={i} className="bg-surface border border-surface-border rounded-lg p-3 hover:border-blue-500/40 transition-all">
                               <div className="flex items-start gap-2">
                                 <div className={`w-2 h-2 rounded-full mt-1 bg-gradient-to-r ${b.color} shrink-0`} />
-                                <span className="text-xs text-slate-300">{proj}</span>
+                                <span className="text-xs text-text-secondary">{proj}</span>
                               </div>
                             </div>
                           ))}
@@ -1129,7 +1129,7 @@ export const BranchesSection = memo(function BranchesSection() {
 
                       {/* Salary growth */}
                       <div>
-                        <h4 className="text-base text-white mb-3 flex items-center gap-2">
+                        <h4 className="text-base text-heading mb-3 flex items-center gap-2">
                           <LineChart className="w-4 h-4 text-green-400" /> Salary Growth Timeline
                         </h4>
                         <div className="space-y-3">
@@ -1138,10 +1138,10 @@ export const BranchesSection = memo(function BranchesSection() {
                             return (
                               <div key={i}>
                                 <div className="flex justify-between text-xs mb-1.5">
-                                  <span className="text-slate-400">{g.split(':')[0]}</span>
+                                  <span className="text-text-muted">{g.split(':')[0]}</span>
                                   <span className="text-green-400">{g.split(':')[1]}</span>
                                 </div>
-                                <div className="h-2 bg-slate-800 rounded-full overflow-hidden">
+                                <div className="h-2 bg-surface rounded-full overflow-hidden">
                                   <motion.div
                                     initial={{ width: 0 }}
                                     animate={{ width: `${bars[i]}%` }}
@@ -1158,12 +1158,12 @@ export const BranchesSection = memo(function BranchesSection() {
                       {/* Interview + Research */}
                       <div className="space-y-4">
                         <div>
-                          <h4 className="text-base text-white mb-3 flex items-center gap-2">
+                          <h4 className="text-base text-heading mb-3 flex items-center gap-2">
                             <Target className="w-4 h-4 text-amber-400" /> Interview Topics
                           </h4>
                           <div className="space-y-1.5">
                             {b.interviewTopics.map((t, i) => (
-                              <div key={i} className="flex items-center gap-2 bg-amber-500/10 border border-amber-500/20 rounded-lg px-3 py-2 text-xs text-slate-300">
+                              <div key={i} className="flex items-center gap-2 bg-amber-500/10 border border-amber-500/20 rounded-lg px-3 py-2 text-xs text-text-secondary">
                                 <CheckCircle className="w-3.5 h-3.5 text-amber-400 shrink-0" />
                                 {t}
                               </div>
@@ -1171,12 +1171,12 @@ export const BranchesSection = memo(function BranchesSection() {
                           </div>
                         </div>
                         <div>
-                          <h4 className="text-base text-white mb-3 flex items-center gap-2">
+                          <h4 className="text-base text-heading mb-3 flex items-center gap-2">
                             <Microscope className="w-4 h-4 text-purple-400" /> Research Domains
                           </h4>
                           <div className="space-y-1.5">
                             {b.researchDomains.map((rd, i) => (
-                              <div key={i} className="flex items-center gap-2 bg-purple-500/10 border border-purple-500/20 rounded-lg px-3 py-2 text-xs text-slate-300">
+                              <div key={i} className="flex items-center gap-2 bg-purple-500/10 border border-purple-500/20 rounded-lg px-3 py-2 text-xs text-text-secondary">
                                 <Atom className="w-3.5 h-3.5 text-purple-400 shrink-0" />
                                 {rd}
                               </div>
@@ -1194,7 +1194,7 @@ export const BranchesSection = memo(function BranchesSection() {
                         <p className="text-sm text-blue-300">{b.marketOutlook}</p>
                         <div className="flex items-center gap-2 mt-2">
                           <Trophy className="w-4 h-4 text-amber-400" />
-                          <span className="text-xs text-slate-300">
+                          <span className="text-xs text-text-secondary">
                             Alumni spotlight: <span className="text-white">{b.alumniHighlight.name}</span> — {b.alumniHighlight.role} earning <span className="text-green-400">{b.alumniHighlight.ctc}</span>
                           </span>
                         </div>

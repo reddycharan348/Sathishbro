@@ -35,7 +35,6 @@ export function HeroSectionPro({ setActiveSection }: HeroSectionProProps) {
         
         {/* Animated orbs */}
         <motion.div
-          style={{ y }}
           className="absolute top-0 left-1/4 w-[300px] sm:w-[500px] h-[300px] sm:h-[500px] rounded-full blur-3xl"
           style={{ y, backgroundColor: 'var(--orb-blue)' }}
           animate={{
@@ -49,7 +48,6 @@ export function HeroSectionPro({ setActiveSection }: HeroSectionProProps) {
           }}
         />
         <motion.div
-          style={{ y }}
           className="absolute bottom-0 right-1/4 w-[400px] sm:w-[600px] h-[400px] sm:h-[600px] rounded-full blur-3xl"
           style={{ y, backgroundColor: 'var(--orb-cyan)' }}
           animate={{

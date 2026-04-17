@@ -453,7 +453,7 @@ export function RoadmapSection() {
 
   /* ────────── render ────────── */
   return (
-    <section className="py-20 bg-gradient-to-b from-slate-950 via-slate-900 to-slate-950 relative overflow-hidden">
+    <section className="py-20 bg-page-bg theme-transition relative overflow-hidden">
 
       {/* ── background decoration ── */}
       <div className="absolute inset-0 pointer-events-none">
@@ -471,10 +471,10 @@ export function RoadmapSection() {
             <Map className="w-4 h-4 shrink-0" />
             <span>Structured 12-Week Learning Roadmaps</span>
           </div>
-          <h2 className="text-4xl sm:text-5xl text-white mb-5 bg-gradient-to-r from-blue-400 to-cyan-400 bg-clip-text text-transparent">
+          <h2 className="text-4xl sm:text-5xl text-heading mb-5 bg-gradient-to-r from-blue-400 to-cyan-400 bg-clip-text text-transparent">
             Master Your Tech Stack
           </h2>
-          <p className="text-base text-slate-400 max-w-2xl mx-auto leading-7">
+          <p className="text-base text-text-muted max-w-2xl mx-auto leading-7">
             Expert-designed, week-by-week roadmaps with live projects, mentor support,
             and placement preparation — from beginner to job-ready in just 12 weeks.
           </p>
@@ -491,12 +491,12 @@ export function RoadmapSection() {
           ] as const).map((s, i) => (
             <motion.div key={i} initial={{ opacity: 0, scale: 0.9 }} whileInView={{ opacity: 1, scale: 1 }}
               transition={{ delay: i * 0.08 }} viewport={{ once: true }} whileHover={{ y: -4 }}
-              className="bg-slate-900/70 border border-slate-800 rounded-2xl p-5 text-center hover:border-blue-500/40 hover:shadow-lg hover:shadow-blue-500/10 transition-all cursor-default">
+              className="bg-card-bg border border-card-border rounded-2xl p-5 text-center hover:border-blue-500/40 hover:shadow-lg hover:shadow-blue-500/10 transition-all cursor-default">
               <div className="w-10 h-10 bg-blue-600/15 rounded-xl flex items-center justify-center mx-auto mb-3">
                 <s.icon className="w-5 h-5 text-blue-400" />
               </div>
-              <div className="text-xl text-white bg-gradient-to-r from-blue-400 to-cyan-400 bg-clip-text text-transparent mb-1">{s.value}</div>
-              <div className="text-sm text-slate-300">{s.label}</div>
+              <div className="text-xl text-heading bg-gradient-to-r from-blue-400 to-cyan-400 bg-clip-text text-transparent mb-1">{s.value}</div>
+              <div className="text-sm text-text-secondary">{s.label}</div>
               <div className="text-xs text-slate-600 mt-0.5">{s.sub}</div>
             </motion.div>
           ))}
@@ -504,8 +504,8 @@ export function RoadmapSection() {
 
         {/* ════════ PHASE JOURNEY STRIP ════════ */}
         <motion.div initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}
-          className="bg-slate-900/60 border border-slate-800 rounded-2xl p-6 mb-10">
-          <p className="text-center text-sm text-slate-400 mb-6 flex items-center justify-center gap-2">
+          className="bg-card-bg border border-card-border rounded-2xl p-6 mb-10">
+          <p className="text-center text-sm text-text-muted mb-6 flex items-center justify-center gap-2">
             <GitBranch className="w-4 h-4 text-blue-400 shrink-0" />
             Every course follows the same structured 4-phase learning journey
           </p>
@@ -521,13 +521,13 @@ export function RoadmapSection() {
                 <div key={i} className="relative">
                   <div className={`rounded-xl p-4 border h-full ${cfg.bg} ${cfg.border}`}>
                     <div className="flex items-center gap-2.5 mb-3">
-                      <div className={`w-7 h-7 rounded-full bg-gradient-to-br ${cfg.gradient} flex items-center justify-center text-white text-xs shrink-0`}>
+                      <div className={`w-7 h-7 rounded-full bg-gradient-to-br ${cfg.gradient} flex items-center justify-center text-heading text-xs shrink-0`}>
                         {i + 1}
                       </div>
                       <span className={`text-sm ${cfg.text}`}>{ph.label}</span>
                     </div>
-                    <div className="text-xs text-slate-400 mb-1.5">{ph.weeks}</div>
-                    <div className="text-xs text-slate-500 leading-relaxed">{ph.desc}</div>
+                    <div className="text-xs text-text-muted mb-1.5">{ph.weeks}</div>
+                    <div className="text-xs text-text-muted leading-relaxed">{ph.desc}</div>
                   </div>
                   {i < 3 && (
                     <div className="hidden md:flex absolute top-1/2 -right-3 z-10 -translate-y-1/2">
@@ -544,21 +544,21 @@ export function RoadmapSection() {
         <motion.div initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}
           className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 mb-8">
           <div className="relative flex-1">
-            <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-500 shrink-0" />
+            <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-text-muted shrink-0" />
             <input type="text" value={searchQuery} onChange={e => setSearchQuery(e.target.value)}
               placeholder="Search by course name or skill  (e.g. Python, VLSI, Selenium)…"
-              className="w-full pl-11 pr-4 py-3 bg-slate-800/70 border border-slate-700 rounded-xl text-slate-300 placeholder-slate-500 focus:outline-none focus:border-blue-500 focus:bg-slate-800 text-sm transition-all" />
+              className="w-full pl-11 pr-4 py-3 bg-surface border border-surface-border rounded-xl text-text-secondary placeholder-slate-500 focus:outline-none focus:border-blue-500 focus:bg-surface text-sm transition-all" />
           </div>
           <div className="flex gap-2 flex-wrap">
             {[
-              { id: 'all',          label: 'All Levels',   on: 'bg-gradient-to-r from-blue-600 to-cyan-500 text-white shadow-lg' },
-              { id: 'beginner',     label: 'Beginner',     on: 'bg-emerald-600 text-white shadow-lg' },
-              { id: 'intermediate', label: 'Intermediate', on: 'bg-amber-600 text-white shadow-lg' },
-              { id: 'advanced',     label: 'Advanced',     on: 'bg-red-600 text-white shadow-lg' },
+              { id: 'all',          label: 'All Levels',   on: 'bg-gradient-to-r from-blue-600 to-cyan-500 text-heading shadow-lg' },
+              { id: 'beginner',     label: 'Beginner',     on: 'bg-emerald-600 text-heading shadow-lg' },
+              { id: 'intermediate', label: 'Intermediate', on: 'bg-amber-600 text-heading shadow-lg' },
+              { id: 'advanced',     label: 'Advanced',     on: 'bg-red-600 text-heading shadow-lg' },
             ].map(f => (
               <button key={f.id} onClick={() => setFilterDifficulty(f.id)}
                 className={`px-4 py-3 rounded-xl text-sm transition-all whitespace-nowrap ${
-                  filterDifficulty === f.id ? f.on : 'bg-slate-800/70 text-slate-300 border border-slate-700 hover:border-blue-500/50 hover:text-white'
+                  filterDifficulty === f.id ? f.on : 'bg-surface text-text-secondary border border-surface-border hover:border-blue-500/50 hover:text-heading'
                 }`}>
                 {f.label}
               </button>
@@ -573,27 +573,29 @@ export function RoadmapSection() {
             {filtered.length === 0 ? (
               <div className="col-span-4 py-20 text-center">
                 <Search className="w-12 h-12 mx-auto mb-4 text-slate-700" />
-                <p className="text-base text-slate-500">No courses match your search.</p>
+                <p className="text-base text-text-muted">No courses match your search.</p>
                 <button onClick={() => { setSearchQuery(''); setFilterDifficulty('all'); }}
                   className="mt-3 text-sm text-blue-400 hover:underline">Clear filters</button>
               </div>
             ) : filtered.map((course, idx) => {
               const diff = getDiff(course.difficulty);
               const isOpen = expandedCourse === course.id;
+              const activeTab = getTab(course.id);
 
               return (
-                <motion.div key={course.id} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }}
-                  transition={{ delay: idx * 0.06 }} viewport={{ once: true }}>
+                <motion.div key={course.id} layout initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }}
+                  transition={{ delay: idx * 0.06, layout: { duration: 0.3 } }} viewport={{ once: true }}
+                  className={isOpen ? 'sm:col-span-2 lg:col-span-4' : ''}>
                   <div onClick={() => toggleCourse(course.id)}
-                    className={`h-full flex flex-col bg-slate-900/70 border rounded-2xl overflow-hidden cursor-pointer transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl hover:shadow-blue-500/15 ${
-                      isOpen ? 'border-blue-500/60 shadow-2xl shadow-blue-500/20' : 'border-slate-800 hover:border-blue-500/40'
+                    className={`h-full flex flex-col bg-card-bg border rounded-2xl overflow-hidden cursor-pointer transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl hover:shadow-blue-500/15 ${
+                      isOpen ? 'border-blue-500/60 shadow-2xl shadow-blue-500/20' : 'border-card-border hover:border-blue-500/40'
                     }`}>
 
                     {/* ── CARD HEADER (gradient) ── */}
                     <div className="relative bg-gradient-to-br from-blue-700 to-cyan-500 overflow-hidden shrink-0">
                       {/* hot badge — full row at top */}
                       <div className="px-4 pt-4 pb-0">
-                        <span className="inline-block text-xs px-3 py-1 bg-black/35 backdrop-blur-sm text-white rounded-full border border-white/20">
+                        <span className="inline-block text-xs px-3 py-1 bg-black/35 backdrop-blur-sm text-heading rounded-full border border-white/20">
                           {course.hotBadge}
                         </span>
                       </div>
@@ -602,10 +604,10 @@ export function RoadmapSection() {
                       <div className="px-4 pt-3 pb-0">
                         <div className="flex items-start gap-3">
                           <div className="p-2.5 bg-white/15 backdrop-blur-sm rounded-xl shrink-0 mt-0.5">
-                            <course.icon className="w-6 h-6 text-white" />
+                            <course.icon className="w-6 h-6 text-heading" />
                           </div>
                           <div>
-                            <h3 className="text-base text-white leading-snug">{course.title}</h3>
+                            <h3 className="text-base text-heading leading-snug">{course.title}</h3>
                             <span className={`inline-flex items-center gap-1.5 text-xs px-2.5 py-0.5 rounded-full border mt-2 ${diff.cls}`}>
                               <span className={`w-1.5 h-1.5 rounded-full shrink-0 ${diff.dot}`} />
                               {diff.label}
@@ -616,18 +618,18 @@ export function RoadmapSection() {
 
                       {/* tagline */}
                       <div className="px-4 pt-3 pb-0">
-                        <p className="text-xs text-white/70 leading-relaxed line-clamp-2">{course.tagline}</p>
+                        <p className="text-xs text-heading/70 leading-relaxed line-clamp-2">{course.tagline}</p>
                       </div>
 
                       {/* duration + salary row */}
                       <div className="grid grid-cols-2 gap-2 px-4 pt-3 pb-4">
                         <div className="bg-white/10 rounded-lg px-3 py-2 text-center">
-                          <div className="text-white text-xs">{course.duration}</div>
-                          <div className="text-white/55 text-xs mt-0.5">Duration</div>
+                          <div className="text-heading text-xs">{course.duration}</div>
+                          <div className="text-heading/55 text-xs mt-0.5">Duration</div>
                         </div>
                         <div className="bg-white/10 rounded-lg px-3 py-2 text-center">
-                          <div className="text-white text-xs">{course.jobSalary}</div>
-                          <div className="text-white/55 text-xs mt-0.5">Avg Salary</div>
+                          <div className="text-heading text-xs">{course.jobSalary}</div>
+                          <div className="text-heading/55 text-xs mt-0.5">Avg Salary</div>
                         </div>
                       </div>
                     </div>
@@ -639,17 +641,17 @@ export function RoadmapSection() {
                       <div className="flex items-center gap-1.5 mb-1">
                         <Star className="w-4 h-4 fill-amber-400 text-amber-400 shrink-0" />
                         <span className="text-sm text-amber-400">{course.rating}</span>
-                        <span className="text-sm text-slate-500">({course.students} students)</span>
+                        <span className="text-sm text-text-muted">({course.students} students)</span>
                       </div>
 
                       {/* ── Hours per week ── */}
                       <div className="flex items-center gap-1.5 mb-4">
-                        <Clock className="w-3.5 h-3.5 text-slate-500 shrink-0" />
-                        <span className="text-xs text-slate-500">{course.hoursPerWeek}</span>
+                        <Clock className="w-3.5 h-3.5 text-text-muted shrink-0" />
+                        <span className="text-xs text-text-muted">{course.hoursPerWeek}</span>
                       </div>
 
                       {/* ── divider ── */}
-                      <div className="border-t border-slate-800 mb-4" />
+                      <div className="border-t border-card-border mb-4" />
 
                       {/* ── Skills ── */}
                       <div className="flex flex-wrap gap-1.5 mb-4">
@@ -659,23 +661,23 @@ export function RoadmapSection() {
                           </span>
                         ))}
                         {course.skillsGained.length > 3 && (
-                          <span className="text-xs px-2.5 py-1 bg-slate-800 text-slate-500 rounded-full border border-slate-700">
+                          <span className="text-xs px-2.5 py-1 bg-surface text-text-muted rounded-full border border-surface-border">
                             +{course.skillsGained.length - 3} more
                           </span>
                         )}
                       </div>
 
                       {/* ── divider ── */}
-                      <div className="border-t border-slate-800 mb-4" />
+                      <div className="border-t border-card-border mb-4" />
 
                       {/* ── Mentor ── */}
                       <div className="flex items-center gap-3 mb-4">
-                        <div className="w-9 h-9 rounded-full bg-gradient-to-br from-blue-600 to-cyan-500 flex items-center justify-center text-white text-sm shrink-0">
+                        <div className="w-9 h-9 rounded-full bg-gradient-to-br from-blue-600 to-cyan-500 flex items-center justify-center text-heading text-sm shrink-0">
                           {course.mentor.name.charAt(0)}
                         </div>
                         <div className="min-w-0 flex-1">
-                          <div className="text-sm text-slate-200 truncate">{course.mentor.name}</div>
-                          <div className="text-xs text-slate-500 truncate">{course.mentor.role} · {course.mentor.company}</div>
+                          <div className="text-sm text-heading truncate">{course.mentor.name}</div>
+                          <div className="text-xs text-text-muted truncate">{course.mentor.role} · {course.mentor.company}</div>
                         </div>
                       </div>
 
@@ -683,7 +685,7 @@ export function RoadmapSection() {
                       <button className={`mt-auto w-full py-3 rounded-xl text-sm flex items-center justify-center gap-2 transition-all ${
                         isOpen
                           ? 'bg-blue-600/20 text-blue-400 border border-blue-500/40'
-                          : 'bg-slate-800/60 text-slate-400 border border-slate-700 hover:border-blue-500/40 hover:text-white hover:bg-slate-800'
+                          : 'bg-surface text-text-muted border border-surface-border hover:border-blue-500/40 hover:text-heading hover:bg-surface'
                       }`}>
                         {isOpen
                           ? <><ChevronUp className="w-4 h-4" /> Hide Roadmap</>
@@ -691,27 +693,11 @@ export function RoadmapSection() {
                       </button>
                     </div>
 
-                  </div>
-                </motion.div>
-              );
-            })}
-          </motion.div>
-        </AnimatePresence>
-
-        {/* ════════ EXPANDED DETAIL PANEL ════════ */}
-        <AnimatePresence mode="wait">
-          {expandedCourse && (() => {
-            const course = courses.find(c => c.id === expandedCourse);
-            if (!course) return null;
-            const diff = getDiff(course.difficulty);
-            const activeTab = getTab(course.id);
-
-            return (
-              <motion.div key={expandedCourse}
-                initial={{ opacity: 0, y: 28 }} animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -16 }} transition={{ duration: 0.35 }}
-                className="mb-10">
-                <div className="bg-slate-900/80 backdrop-blur-sm border border-blue-500/35 rounded-2xl overflow-hidden shadow-2xl shadow-blue-900/25">
+                    {/* Inline Expanded Panel */}
+                    <AnimatePresence>
+                      {isOpen && (
+              <motion.div initial={{ opacity: 0, height: 0, marginTop: 0 }} animate={{ opacity: 1, height: "auto", marginTop: 24 }} exit={{ opacity: 0, height: 0, marginTop: 0 }} transition={{ duration: 0.3 }} className="overflow-hidden w-full">
+                <div className="bg-card-bg backdrop-blur-sm border border-blue-500/35 rounded-2xl overflow-hidden shadow-2xl shadow-blue-900/25">
 
                   {/* ── panel header ── */}
                   <div className="relative px-8 pt-8 pb-7 bg-gradient-to-br from-blue-700 to-cyan-500 overflow-hidden">
@@ -719,21 +705,21 @@ export function RoadmapSection() {
                     <div className="relative z-10 flex items-start justify-between gap-6">
                       <div className="flex items-start gap-5 min-w-0">
                         <div className="p-3.5 bg-white/15 backdrop-blur-sm rounded-xl shrink-0">
-                          <course.icon className="w-10 h-10 text-white" />
+                          <course.icon className="w-10 h-10 text-heading" />
                         </div>
                         <div className="min-w-0 flex-1">
-                          <p className="text-white/60 text-xs mb-2">{course.hotBadge}</p>
-                          <h3 className="text-xl sm:text-2xl text-white leading-tight mb-3">
+                          <p className="text-heading/60 text-xs mb-2">{course.hotBadge}</p>
+                          <h3 className="text-xl sm:text-2xl text-heading leading-tight mb-3">
                             {course.title} — Full 12-Week Roadmap
                           </h3>
                           <div className="flex flex-wrap items-center gap-3">
-                            <span className="flex items-center gap-1.5 text-sm text-white/80">
+                            <span className="flex items-center gap-1.5 text-sm text-heading/80">
                               <Clock className="w-3.5 h-3.5 shrink-0" />{course.duration}
                             </span>
-                            <span className="flex items-center gap-1.5 text-sm text-white/80">
+                            <span className="flex items-center gap-1.5 text-sm text-heading/80">
                               <Star className="w-3.5 h-3.5 fill-amber-300 text-amber-300 shrink-0" />{course.rating} rating
                             </span>
-                            <span className="flex items-center gap-1.5 text-sm text-white/80">
+                            <span className="flex items-center gap-1.5 text-sm text-heading/80">
                               <Users className="w-3.5 h-3.5 shrink-0" />{course.students} enrolled
                             </span>
                             <span className={`text-xs px-2.5 py-1 rounded-full border ${diff.cls}`}>{diff.label}</span>
@@ -742,14 +728,14 @@ export function RoadmapSection() {
                       </div>
                       <button onClick={() => setExpandedCourse(null)}
                         className="p-2.5 bg-white/10 hover:bg-white/25 rounded-xl transition-colors shrink-0" aria-label="Close panel">
-                        <X className="w-4 h-4 text-white" />
+                        <X className="w-4 h-4 text-heading" />
                       </button>
                     </div>
 
                   </div>
 
                   {/* ── quick info bar ── */}
-                  <div className="grid grid-cols-2 sm:grid-cols-4 border-b border-slate-800">
+                  <div className="grid grid-cols-2 sm:grid-cols-4 border-b border-card-border">
                     {([
                       { icon: Clock,         label: 'Duration',     value: course.duration },
                       { icon: Flame,         label: 'Weekly Hours', value: course.hoursPerWeek },
@@ -757,29 +743,29 @@ export function RoadmapSection() {
                       { icon: GraduationCap, label: 'Certificate',  value: 'Included Free' },
                     ] as const).map((item, i) => (
                       <div key={i} className={`flex items-center gap-3 px-5 py-4 ${
-                        i % 2 === 0 ? 'border-r border-slate-800' : ''
+                        i % 2 === 0 ? 'border-r border-card-border' : ''
                       } ${i < 2 ? 'border-b sm:border-b-0' : ''} ${
-                        i === 0 ? '' : i === 1 ? 'sm:border-r border-slate-800' : i === 2 ? 'sm:border-r border-slate-800' : ''
+                        i === 0 ? '' : i === 1 ? 'sm:border-r border-card-border' : i === 2 ? 'sm:border-r border-card-border' : ''
                       }`}>
                         <div className="p-2.5 bg-blue-600/15 rounded-xl shrink-0">
                           <item.icon className="w-4 h-4 text-blue-400" />
                         </div>
                         <div>
-                          <div className="text-xs text-slate-500 mb-0.5">{item.label}</div>
-                          <div className="text-sm text-white">{item.value}</div>
+                          <div className="text-xs text-text-muted mb-0.5">{item.label}</div>
+                          <div className="text-sm text-heading">{item.value}</div>
                         </div>
                       </div>
                     ))}
                   </div>
 
                   {/* ── tab navigation ── */}
-                  <div className="flex border-b border-slate-800 bg-slate-950/50">
+                  <div className="flex border-b border-card-border bg-slate-950/50">
                     {TABS.map(tab => (
                       <button key={tab.id} onClick={() => setTab(course.id, tab.id)}
                         className={`flex-1 py-4 px-4 text-sm flex items-center justify-center gap-2 transition-all whitespace-nowrap ${
                           activeTab === tab.id
                             ? 'text-blue-400 border-b-2 border-blue-500 bg-blue-500/5'
-                            : 'text-slate-500 hover:text-slate-300 hover:bg-slate-800/30'
+                            : 'text-text-muted hover:text-text-secondary hover:bg-surface/30'
                         }`}>
                         <tab.icon className="w-4 h-4 shrink-0" />
                         <span>{tab.label}</span>
@@ -797,8 +783,8 @@ export function RoadmapSection() {
                         {/* outcomes + prerequisites */}
                         <div className="grid sm:grid-cols-2 gap-6">
                           {/* what you'll learn */}
-                          <div className="bg-slate-800/40 rounded-2xl p-6 border border-slate-700/60">
-                            <h4 className="text-base text-white mb-5 flex items-center gap-2.5">
+                          <div className="bg-surface rounded-2xl p-6 border border-surface-border">
+                            <h4 className="text-base text-heading mb-5 flex items-center gap-2.5">
                               <div className="p-1.5 bg-blue-600/20 rounded-lg">
                                 <CheckCircle className="w-4 h-4 text-blue-400" />
                               </div>
@@ -808,15 +794,15 @@ export function RoadmapSection() {
                               {course.learningOutcomes.map((o, i) => (
                                 <li key={i} className="flex items-start gap-3">
                                   <CheckCircle2 className="w-4 h-4 text-emerald-400 mt-0.5 shrink-0" />
-                                  <span className="text-sm text-slate-300 leading-relaxed">{o}</span>
+                                  <span className="text-sm text-text-secondary leading-relaxed">{o}</span>
                                 </li>
                               ))}
                             </ul>
                           </div>
 
                           {/* prerequisites + skills */}
-                          <div className="bg-slate-800/40 rounded-2xl p-6 border border-slate-700/60">
-                            <h4 className="text-base text-white mb-5 flex items-center gap-2.5">
+                          <div className="bg-surface rounded-2xl p-6 border border-surface-border">
+                            <h4 className="text-base text-heading mb-5 flex items-center gap-2.5">
                               <div className="p-1.5 bg-blue-600/20 rounded-lg">
                                 <BookOpen className="w-4 h-4 text-blue-400" />
                               </div>
@@ -826,12 +812,12 @@ export function RoadmapSection() {
                               {course.prerequisites.map((p, i) => (
                                 <li key={i} className="flex items-start gap-3">
                                   <Info className="w-4 h-4 text-blue-400 mt-0.5 shrink-0" />
-                                  <span className="text-sm text-slate-300 leading-relaxed">{p}</span>
+                                  <span className="text-sm text-text-secondary leading-relaxed">{p}</span>
                                 </li>
                               ))}
                             </ul>
-                            <div className="mt-5 pt-5 border-t border-slate-700/60">
-                              <p className="text-xs text-slate-500 mb-3">Skills you will gain</p>
+                            <div className="mt-5 pt-5 border-t border-surface-border">
+                              <p className="text-xs text-text-muted mb-3">Skills you will gain</p>
                               <div className="flex flex-wrap gap-2">
                                 {course.skillsGained.map((s, i) => (
                                   <span key={i} className="text-xs px-3 py-1.5 bg-blue-600/15 text-blue-300 rounded-full border border-blue-500/25">
@@ -845,7 +831,7 @@ export function RoadmapSection() {
 
                         {/* weekly curriculum */}
                         <div>
-                          <h4 className="text-base text-white flex items-center gap-2.5 mb-6">
+                          <h4 className="text-base text-heading flex items-center gap-2.5 mb-6">
                             <div className="p-1.5 bg-blue-600/20 rounded-lg">
                               <CalendarDays className="w-4 h-4 text-blue-400" />
                             </div>
@@ -866,32 +852,32 @@ export function RoadmapSection() {
                                   </div>
 
                                   {/* week items */}
-                                  <div className="pl-6 border-l-2 border-slate-800 space-y-3">
+                                  <div className="pl-6 border-l-2 border-card-border space-y-3">
                                     {pw.map((week, wi) => (
                                       <motion.div key={week.week}
                                         initial={{ opacity: 0, x: -12 }} animate={{ opacity: 1, x: 0 }}
                                         transition={{ delay: wi * 0.04 }}
-                                        className="relative rounded-xl border border-slate-700/60 bg-slate-800/40 p-4 hover:border-blue-500/40 hover:bg-slate-800/70 transition-all">
+                                        className="relative rounded-xl border border-surface-border bg-surface p-4 hover:border-blue-500/40 hover:bg-surface transition-all">
                                         {/* connector dot */}
-                                        <div className="absolute -left-[22px] top-1/2 -translate-y-1/2 w-3.5 h-3.5 rounded-full border-2 bg-slate-900 border-slate-600" />
+                                        <div className="absolute -left-[22px] top-1/2 -translate-y-1/2 w-3.5 h-3.5 rounded-full border-2 bg-surface border-slate-600" />
 
                                         <div className="flex items-start gap-4">
                                           {/* week badge */}
-                                          <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-600 to-cyan-500 flex items-center justify-center text-xs text-white shrink-0">
+                                          <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-600 to-cyan-500 flex items-center justify-center text-xs text-heading shrink-0">
                                             W{week.week}
                                           </div>
 
                                           {/* week text */}
                                           <div className="flex-1 min-w-0">
-                                            <p className="text-sm text-slate-200 leading-snug mb-1">
+                                            <p className="text-sm text-heading leading-snug mb-1">
                                               {week.title}
                                             </p>
-                                            <p className="text-xs text-slate-500 leading-relaxed mb-2">
+                                            <p className="text-xs text-text-muted leading-relaxed mb-2">
                                               {week.subtitle}
                                             </p>
                                             <div className="flex flex-wrap gap-1.5">
                                               {week.topics.map((t, ti) => (
-                                                <span key={ti} className="text-xs px-2.5 py-1 bg-slate-700/70 text-slate-400 rounded-lg border border-slate-600/50">
+                                                <span key={ti} className="text-xs px-2.5 py-1 bg-slate-700/70 text-text-muted rounded-lg border border-slate-600/50">
                                                   {t}
                                                 </span>
                                               ))}
@@ -916,7 +902,7 @@ export function RoadmapSection() {
                           {course.projectExamples.map((proj, i) => (
                             <motion.div key={i} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }}
                               transition={{ delay: i * 0.08 }}
-                              className="bg-slate-800/50 border border-slate-700/70 rounded-2xl p-5 hover:border-blue-500/50 transition-all">
+                              className="bg-surface border border-surface-border/70 rounded-2xl p-5 hover:border-blue-500/50 transition-all">
                               <div className="flex items-start justify-between mb-4">
                                 <div className="p-2.5 bg-blue-600/20 rounded-xl">
                                   <Package className="w-5 h-5 text-blue-400" />
@@ -927,14 +913,14 @@ export function RoadmapSection() {
                                   : 'text-red-400 bg-red-500/10 border-red-500/25'
                                 }`}>{proj.level}</span>
                               </div>
-                              <h5 className="text-sm text-white mb-2 leading-snug">{proj.name}</h5>
-                              <p className="text-xs text-slate-400 leading-relaxed">{proj.desc}</p>
+                              <h5 className="text-sm text-heading mb-2 leading-snug">{proj.name}</h5>
+                              <p className="text-xs text-text-muted leading-relaxed">{proj.desc}</p>
                             </motion.div>
                           ))}
                         </div>
 
                         <div className="bg-blue-600/8 border border-blue-500/25 rounded-2xl p-6">
-                          <h4 className="text-sm text-white mb-4 flex items-center gap-2.5">
+                          <h4 className="text-sm text-heading mb-4 flex items-center gap-2.5">
                             <div className="p-1.5 bg-amber-500/15 rounded-lg">
                               <Lightbulb className="w-4 h-4 text-amber-400" />
                             </div>
@@ -955,8 +941,8 @@ export function RoadmapSection() {
                     {activeTab === 'career' && (
                       <div className="space-y-6">
                         <div className="grid sm:grid-cols-2 gap-6">
-                          <div className="bg-slate-800/40 rounded-2xl p-6 border border-slate-700/60">
-                            <h4 className="text-base text-white mb-5 flex items-center gap-2.5">
+                          <div className="bg-surface rounded-2xl p-6 border border-surface-border">
+                            <h4 className="text-base text-heading mb-5 flex items-center gap-2.5">
                               <div className="p-1.5 bg-blue-600/20 rounded-lg">
                                 <Briefcase className="w-4 h-4 text-blue-400" />
                               </div>
@@ -966,14 +952,14 @@ export function RoadmapSection() {
                               {course.careerPaths.map((c, i) => (
                                 <div key={i} className="flex items-center gap-3 bg-blue-600/8 border border-blue-500/20 rounded-xl px-4 py-3">
                                   <ArrowRight className="w-3.5 h-3.5 text-cyan-400 shrink-0" />
-                                  <span className="text-sm text-slate-300">{c}</span>
+                                  <span className="text-sm text-text-secondary">{c}</span>
                                 </div>
                               ))}
                             </div>
                           </div>
 
-                          <div className="bg-slate-800/40 rounded-2xl p-6 border border-slate-700/60">
-                            <h4 className="text-base text-white mb-5 flex items-center gap-2.5">
+                          <div className="bg-surface rounded-2xl p-6 border border-surface-border">
+                            <h4 className="text-base text-heading mb-5 flex items-center gap-2.5">
                               <div className="p-1.5 bg-blue-600/20 rounded-lg">
                                 <Building2 className="w-4 h-4 text-blue-400" />
                               </div>
@@ -981,7 +967,7 @@ export function RoadmapSection() {
                             </h4>
                             <div className="flex flex-wrap gap-2">
                               {course.topRecruiters.map((r, i) => (
-                                <span key={i} className="text-sm px-4 py-2 bg-slate-700/60 text-slate-300 rounded-xl border border-slate-600/60">
+                                <span key={i} className="text-sm px-4 py-2 bg-slate-700/60 text-text-secondary rounded-xl border border-slate-600/60">
                                   {r}
                                 </span>
                               ))}
@@ -990,20 +976,20 @@ export function RoadmapSection() {
                         </div>
 
                         {/* mentor card */}
-                        <div className="bg-slate-800/40 rounded-2xl p-6 border border-slate-700/60">
-                          <h4 className="text-base text-white mb-5 flex items-center gap-2.5">
+                        <div className="bg-surface rounded-2xl p-6 border border-surface-border">
+                          <h4 className="text-base text-heading mb-5 flex items-center gap-2.5">
                             <div className="p-1.5 bg-blue-600/20 rounded-lg">
                               <Users className="w-4 h-4 text-blue-400" />
                             </div>
                             Your Course Mentor
                           </h4>
                           <div className="flex items-center gap-4">
-                            <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-blue-600 to-cyan-500 flex items-center justify-center text-white text-xl shrink-0">
+                            <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-blue-600 to-cyan-500 flex items-center justify-center text-heading text-xl shrink-0">
                               {course.mentor.name.charAt(0)}
                             </div>
                             <div className="flex-1 min-w-0">
-                              <div className="text-base text-white mb-1">{course.mentor.name}</div>
-                              <div className="text-sm text-slate-400">{course.mentor.role} at {course.mentor.company}</div>
+                              <div className="text-base text-heading mb-1">{course.mentor.name}</div>
+                              <div className="text-sm text-text-muted">{course.mentor.role} at {course.mentor.company}</div>
                               <div className="text-xs text-blue-400 mt-1">{course.mentor.exp} of industry experience</div>
                             </div>
                             <button className="shrink-0 px-4 py-2.5 bg-blue-600/20 border border-blue-500/30 text-blue-400 rounded-xl text-sm hover:bg-blue-600/30 transition-all flex items-center gap-2">
@@ -1015,10 +1001,10 @@ export function RoadmapSection() {
                         {/* salary CTA */}
                         <div className="bg-gradient-to-r from-blue-600/10 to-cyan-500/10 border border-blue-500/25 rounded-2xl p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
                           <div>
-                            <p className="text-xs text-slate-400 mb-2">Average salary after completing this course</p>
-                            <p className="text-3xl text-white bg-gradient-to-r from-blue-400 to-cyan-400 bg-clip-text text-transparent">{course.jobSalary}</p>
+                            <p className="text-xs text-text-muted mb-2">Average salary after completing this course</p>
+                            <p className="text-3xl text-heading bg-gradient-to-r from-blue-400 to-cyan-400 bg-clip-text text-transparent">{course.jobSalary}</p>
                           </div>
-                          <button className="px-7 py-3.5 bg-gradient-to-r from-blue-600 to-cyan-500 text-white rounded-xl text-sm hover:shadow-xl hover:shadow-blue-500/25 transition-all hover:scale-105 flex items-center gap-2">
+                          <button className="px-7 py-3.5 bg-gradient-to-r from-blue-600 to-cyan-500 text-heading rounded-xl text-sm hover:shadow-xl hover:shadow-blue-500/25 transition-all hover:scale-105 flex items-center gap-2">
                             <Rocket className="w-4 h-4" /> Enroll Now — Free to Start
                           </button>
                         </div>
@@ -1028,8 +1014,8 @@ export function RoadmapSection() {
                     {/* ══ TOOLS & CERTS TAB ══ */}
                     {activeTab === 'tools' && (
                       <div className="space-y-6">
-                        <div className="bg-slate-800/40 rounded-2xl p-6 border border-slate-700/60">
-                          <h4 className="text-base text-white mb-5 flex items-center gap-2.5">
+                        <div className="bg-surface rounded-2xl p-6 border border-surface-border">
+                          <h4 className="text-base text-heading mb-5 flex items-center gap-2.5">
                             <div className="p-1.5 bg-blue-600/20 rounded-lg">
                               <Wrench className="w-4 h-4 text-blue-400" />
                             </div>
@@ -1039,14 +1025,14 @@ export function RoadmapSection() {
                             {course.tools.map((tool, i) => (
                               <div key={i} className="flex items-center gap-3 bg-slate-700/50 rounded-xl px-4 py-3 border border-slate-600/50 hover:border-blue-500/40 transition-all">
                                 <span className="w-2 h-2 rounded-full bg-gradient-to-r from-blue-500 to-cyan-400 shrink-0" />
-                                <span className="text-sm text-slate-300">{tool}</span>
+                                <span className="text-sm text-text-secondary">{tool}</span>
                               </div>
                             ))}
                           </div>
                         </div>
 
-                        <div className="bg-slate-800/40 rounded-2xl p-6 border border-slate-700/60">
-                          <h4 className="text-base text-white mb-5 flex items-center gap-2.5">
+                        <div className="bg-surface rounded-2xl p-6 border border-surface-border">
+                          <h4 className="text-base text-heading mb-5 flex items-center gap-2.5">
                             <div className="p-1.5 bg-blue-600/20 rounded-lg">
                               <Target className="w-4 h-4 text-blue-400" />
                             </div>
@@ -1067,13 +1053,13 @@ export function RoadmapSection() {
                               <Award className="w-8 h-8 text-blue-400" />
                             </div>
                             <div className="flex-1">
-                              <h4 className="text-base text-white mb-2">Certificate Awarded on Completion</h4>
-                              <p className="text-sm text-slate-300 mb-5 leading-relaxed">{course.certification}</p>
+                              <h4 className="text-base text-heading mb-2">Certificate Awarded on Completion</h4>
+                              <p className="text-sm text-text-secondary mb-5 leading-relaxed">{course.certification}</p>
                               <div className="flex flex-wrap gap-3">
-                                <button className="px-5 py-2.5 bg-gradient-to-r from-blue-600 to-cyan-500 text-white rounded-xl text-sm flex items-center gap-2 hover:shadow-lg transition-all">
+                                <button className="px-5 py-2.5 bg-gradient-to-r from-blue-600 to-cyan-500 text-heading rounded-xl text-sm flex items-center gap-2 hover:shadow-lg transition-all">
                                   <FileText className="w-3.5 h-3.5" /> View Sample Certificate
                                 </button>
-                                <button className="px-5 py-2.5 bg-slate-700/60 border border-slate-600 text-slate-300 rounded-xl text-sm flex items-center gap-2 hover:border-blue-500/40 hover:text-white transition-all">
+                                <button className="px-5 py-2.5 bg-slate-700/60 border border-slate-600 text-text-secondary rounded-xl text-sm flex items-center gap-2 hover:border-blue-500/40 hover:text-heading transition-all">
                                   <Download className="w-3.5 h-3.5" /> Download Syllabus
                                 </button>
                               </div>
@@ -1085,22 +1071,27 @@ export function RoadmapSection() {
                   </div>
 
                   {/* ── panel footer ── */}
-                  <div className="flex flex-wrap gap-3 px-7 sm:px-9 pb-8 pt-5 border-t border-slate-800">
-                    <button className="flex-1 min-w-[160px] py-4 bg-gradient-to-r from-blue-600 to-cyan-500 text-white rounded-xl text-sm hover:shadow-xl hover:shadow-blue-500/25 transition-all hover:scale-[1.02] flex items-center justify-center gap-2">
+                  <div className="flex flex-wrap gap-3 px-7 sm:px-9 pb-8 pt-5 border-t border-card-border">
+                    <button className="flex-1 min-w-[160px] py-4 bg-gradient-to-r from-blue-600 to-cyan-500 text-heading rounded-xl text-sm hover:shadow-xl hover:shadow-blue-500/25 transition-all hover:scale-[1.02] flex items-center justify-center gap-2">
                       <PlayCircle className="w-4 h-4" /> Enroll in This Course
                     </button>
-                    <button className="px-6 py-4 bg-slate-800/70 border border-slate-700 text-slate-300 rounded-xl text-sm hover:border-blue-500/40 hover:text-white transition-all flex items-center gap-2">
+                    <button className="px-6 py-4 bg-surface border border-surface-border text-text-secondary rounded-xl text-sm hover:border-blue-500/40 hover:text-heading transition-all flex items-center gap-2">
                       <Download className="w-4 h-4" /> Download Syllabus
                     </button>
-                    <button className="px-6 py-4 bg-slate-800/70 border border-slate-700 text-slate-300 rounded-xl text-sm hover:border-blue-500/40 hover:text-white transition-all flex items-center gap-2">
+                    <button className="px-6 py-4 bg-surface border border-surface-border text-text-secondary rounded-xl text-sm hover:border-blue-500/40 hover:text-heading transition-all flex items-center gap-2">
                       <Play className="w-4 h-4" /> Preview for Free
                     </button>
                   </div>
 
                 </div>
               </motion.div>
-            );
-          })()}
+                      )}
+                    </AnimatePresence>
+                  </div>
+                </motion.div>
+              );
+            })}
+          </motion.div>
         </AnimatePresence>
 
         {/* ════════ BOTTOM CTA ════════ */}
@@ -1110,17 +1101,17 @@ export function RoadmapSection() {
             <Rocket className="w-3.5 h-3.5 shrink-0" />
             Most students start with Python
           </div>
-          <h3 className="text-3xl text-white mb-4">Not Sure Where to Start?</h3>
-          <p className="text-slate-300 mb-8 max-w-xl mx-auto leading-relaxed">
+          <h3 className="text-3xl text-heading mb-4">Not Sure Where to Start?</h3>
+          <p className="text-text-secondary mb-8 max-w-xl mx-auto leading-relaxed">
             Python is our highest-rated course with 650+ enrolled students. Perfect for absolute
             beginners — covers data analysis, automation and real-world project work.
           </p>
           <div className="flex flex-wrap justify-center gap-4">
             <button onClick={() => setExpandedCourse('python')}
-              className="px-8 py-4 bg-gradient-to-r from-blue-600 to-cyan-500 text-white rounded-xl text-sm hover:shadow-2xl hover:shadow-blue-500/40 transition-all hover:scale-105 flex items-center gap-2">
+              className="px-8 py-4 bg-gradient-to-r from-blue-600 to-cyan-500 text-heading rounded-xl text-sm hover:shadow-2xl hover:shadow-blue-500/40 transition-all hover:scale-105 flex items-center gap-2">
               <PlayCircle className="w-5 h-5" /> Start Python Course
             </button>
-            <button className="px-8 py-4 bg-slate-800/70 border border-slate-700 text-slate-300 rounded-xl text-sm hover:border-blue-500/50 hover:text-white transition-all flex items-center gap-2">
+            <button className="px-8 py-4 bg-surface border border-surface-border text-text-secondary rounded-xl text-sm hover:border-blue-500/50 hover:text-heading transition-all flex items-center gap-2">
               <BookOpen className="w-5 h-5" /> Explore All Courses
             </button>
           </div>

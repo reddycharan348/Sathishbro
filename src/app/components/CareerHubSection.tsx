@@ -47,10 +47,10 @@ export function CareerHubSection() {
           <div className="inline-block px-4 py-2 bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 rounded-full text-sm mb-4">
             Internship & Career Hub
           </div>
-          <h2 className="text-3xl sm:text-4xl text-white mb-4">
+          <h2 className="text-3xl sm:text-4xl text-heading mb-4">
             From Learning to Earning
           </h2>
-          <p className="text-lg text-slate-400 max-w-2xl mx-auto">
+          <p className="text-lg text-text-muted max-w-2xl mx-auto">
             Access exclusive internships, build your portfolio, and land your dream job.
             Supporting both core engineering and hybrid tech roles.
           </p>
@@ -65,20 +65,20 @@ export function CareerHubSection() {
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ delay: index * 0.1 }}
               viewport={{ once: true }}
-              className="bg-slate-800/50 backdrop-blur-sm border border-slate-700/50 rounded-2xl p-6 hover:shadow-2xl hover:border-emerald-500/50 transition-all text-center group"
+              className="bg-surface backdrop-blur-sm border border-surface-border rounded-2xl p-6 hover:shadow-2xl hover:border-emerald-500/50 transition-all text-center group"
             >
               <div className="inline-flex p-3 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-500 mb-4 group-hover:scale-110 transition-transform shadow-lg">
                 <feature.icon className="w-6 h-6 text-white" />
               </div>
-              <div className="text-2xl text-white mb-2">{feature.stat}</div>
+              <div className="text-2xl text-heading mb-2">{feature.stat}</div>
               <h3 className="text-sm text-white mb-1">{feature.title}</h3>
-              <p className="text-xs text-slate-400">{feature.description}</p>
+              <p className="text-xs text-text-muted">{feature.description}</p>
             </motion.div>
           ))}
         </div>
 
         {/* Hiring partners */}
-        <div className="bg-slate-800/50 backdrop-blur-sm border border-slate-700/50 rounded-2xl p-8">
+        <div className="bg-surface backdrop-blur-sm border border-surface-border rounded-2xl p-8">
           <h3 className="text-center text-white mb-8">
             Our Hiring Partners
           </h3>
@@ -86,7 +86,7 @@ export function CareerHubSection() {
             {companyLogos.map((company, index) => (
               <div
                 key={index}
-                className="h-16 bg-slate-700/30 rounded-lg flex items-center justify-center text-slate-400 hover:bg-slate-700/50 hover:text-teal-400 transition-all"
+                className="h-16 bg-slate-700/30 rounded-lg flex items-center justify-center text-text-muted hover:bg-slate-700/50 hover:text-teal-400 transition-all"
               >
                 {company}
               </div>
@@ -103,7 +103,7 @@ export function CareerHubSection() {
           ].map((metric, index) => (
             <div key={index} className="bg-emerald-500/10 border border-emerald-500/20 rounded-2xl p-6 text-center">
               <div className="text-3xl text-emerald-400 mb-2">{metric.value}</div>
-              <div className="text-sm text-slate-400">{metric.label}</div>
+              <div className="text-sm text-text-muted">{metric.label}</div>
             </div>
           ))}
         </div>

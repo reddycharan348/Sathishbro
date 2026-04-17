@@ -404,8 +404,8 @@ function ProjectCard({ project, idx }: { project: typeof PROJECTS[0]; idx: numbe
       transition={{ delay: (idx % PAGE_SIZE) * 0.05, type: 'spring', stiffness: 90 }}
       viewport={{ once: true }}
     >
-      <div className={`group h-full flex flex-col bg-slate-900/60 border rounded-2xl overflow-hidden transition-all duration-300 hover:-translate-y-1.5 hover:shadow-2xl hover:shadow-blue-500/10 ${
-        expanded ? 'border-blue-500/50 shadow-xl shadow-blue-900/20' : 'border-slate-800 hover:border-slate-600'
+      <div className={`group h-full flex flex-col bg-card-bg border rounded-2xl overflow-hidden transition-all duration-300 hover:-translate-y-1.5 hover:shadow-2xl hover:shadow-blue-500/10 ${
+        expanded ? 'border-blue-500/50 shadow-xl shadow-blue-900/20' : 'border-card-border hover:border-blue-500/50'
       }`}>
 
         {/* ── image ── */}
@@ -414,12 +414,12 @@ function ProjectCard({ project, idx }: { project: typeof PROJECTS[0]; idx: numbe
             className="w-full h-full object-cover"
             whileHover={{ scale: 1.06 }} transition={{ duration: 0.4 }} />
           <div className={`absolute inset-0 bg-gradient-to-t ${meta.gradient} opacity-50`} />
-          <div className="absolute inset-0 bg-gradient-to-t from-slate-900/90 via-transparent to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-t from-card-bg via-transparent to-transparent" />
 
           {/* branch pill + icon */}
           <div className="absolute top-3 left-3 flex items-center gap-1.5 px-3 py-1 bg-black/55 backdrop-blur-sm rounded-full border border-white/15">
-            <BranchIcon className="w-3 h-3 text-white" />
-            <span className="text-xs text-white">{project.branch}</span>
+            <BranchIcon className="w-3 h-3 text-heading" />
+            <span className="text-xs text-heading">{project.branch}</span>
           </div>
 
           {/* badges: video / docs */}
@@ -427,13 +427,13 @@ function ProjectCard({ project, idx }: { project: typeof PROJECTS[0]; idx: numbe
             {project.hasVideo && (
               <div className="flex items-center gap-1 px-2 py-1 bg-black/55 backdrop-blur-sm rounded-full border border-white/15">
                 <Video className="w-3 h-3 text-red-400" />
-                <span className="text-xs text-white">Video</span>
+                <span className="text-xs text-heading">Video</span>
               </div>
             )}
             {project.hasDocs && (
               <div className="flex items-center gap-1 px-2 py-1 bg-black/55 backdrop-blur-sm rounded-full border border-white/15">
                 <BookOpen className="w-3 h-3 text-blue-400" />
-                <span className="text-xs text-white">Docs</span>
+                <span className="text-xs text-heading">Docs</span>
               </div>
             )}
           </div>
@@ -441,7 +441,7 @@ function ProjectCard({ project, idx }: { project: typeof PROJECTS[0]; idx: numbe
           {/* bottom meta */}
           <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between">
             <DifficultyDot level={project.difficulty} />
-            <div className="flex items-center gap-3 text-xs text-white/70">
+            <div className="flex items-center gap-3 text-xs text-heading/70">
               <span className="flex items-center gap-1"><Clock className="w-3 h-3" />{project.duration}</span>
               <span className="flex items-center gap-1"><Users className="w-3 h-3" />{project.team}</span>
             </div>
@@ -450,10 +450,10 @@ function ProjectCard({ project, idx }: { project: typeof PROJECTS[0]; idx: numbe
 
         {/* ── body ── */}
         <div className="flex flex-col flex-1 p-5">
-          <h3 className="text-base text-white leading-snug mb-2 group-hover:text-blue-300 transition-colors line-clamp-1">
+          <h3 className="text-base text-heading leading-snug mb-2 group-hover:text-blue-300 transition-colors line-clamp-1">
             {project.title}
           </h3>
-          <p className="text-xs text-slate-500 leading-relaxed mb-4 line-clamp-2">{project.description}</p>
+          <p className="text-xs text-text-muted leading-relaxed mb-4 line-clamp-2">{project.description}</p>
 
           {/* tech stack */}
           <div className="flex flex-wrap gap-1.5 mb-4">
@@ -461,7 +461,7 @@ function ProjectCard({ project, idx }: { project: typeof PROJECTS[0]; idx: numbe
               <span key={i} className={`text-xs px-2.5 py-1 rounded-full border ${meta.color}`}>{t}</span>
             ))}
             {project.tech.length > 4 && (
-              <span className="text-xs px-2.5 py-1 rounded-full border border-slate-700 bg-slate-800 text-slate-500">+{project.tech.length - 4}</span>
+              <span className="text-xs px-2.5 py-1 rounded-full border border-surface-border bg-surface text-text-muted">+{project.tech.length - 4}</span>
             )}
           </div>
 
@@ -471,11 +471,11 @@ function ProjectCard({ project, idx }: { project: typeof PROJECTS[0]; idx: numbe
               <motion.div initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: 'auto' }}
                 exit={{ opacity: 0, height: 0 }} transition={{ duration: 0.22 }}
                 className="overflow-hidden mb-4">
-                <div className="bg-slate-800/50 border border-slate-700/60 rounded-xl p-4">
-                  <p className="text-xs text-slate-400 mb-2.5">What you'll build</p>
+                <div className="bg-surface border border-surface-border border border-surface-border/60 rounded-xl p-4">
+                  <p className="text-xs text-text-muted mb-2.5">What you'll build</p>
                   <ul className="space-y-2">
                     {project.outcomes.map((o, i) => (
-                      <li key={i} className="flex items-start gap-2 text-xs text-slate-300">
+                      <li key={i} className="flex items-start gap-2 text-xs text-text-secondary">
                         <BadgeCheck className="w-3.5 h-3.5 text-emerald-400 mt-0.5 shrink-0" />
                         {o}
                       </li>
@@ -487,7 +487,7 @@ function ProjectCard({ project, idx }: { project: typeof PROJECTS[0]; idx: numbe
           </AnimatePresence>
 
           {/* stats */}
-          <div className="flex items-center gap-4 text-xs text-slate-500 mb-4">
+          <div className="flex items-center gap-4 text-xs text-text-muted mb-4">
             <span className="flex items-center gap-1">
               <Star className="w-3.5 h-3.5 fill-amber-400 text-amber-400" />
               {project.stars}
@@ -501,12 +501,12 @@ function ProjectCard({ project, idx }: { project: typeof PROJECTS[0]; idx: numbe
           {/* actions */}
           <div className="flex items-center gap-2 mt-auto">
             <a href={project.github} target="_blank" rel="noopener noreferrer"
-              className="flex-1 flex items-center justify-center gap-2 py-2.5 rounded-xl border border-slate-700 bg-slate-800/50 text-slate-300 text-xs hover:border-slate-500 hover:text-white transition-all hover:scale-[1.02]">
+              className="flex-1 flex items-center justify-center gap-2 py-2.5 rounded-xl border border-surface-border bg-surface border border-surface-border text-text-secondary text-xs hover:border-slate-500 hover:text-heading transition-all hover:scale-[1.02]">
               <Github className="w-3.5 h-3.5" /> GitHub
             </a>
             {project.demo ? (
               <a href={project.demo} target="_blank" rel="noopener noreferrer"
-                className={`flex-1 flex items-center justify-center gap-2 py-2.5 rounded-xl bg-gradient-to-r ${meta.gradient} text-white text-xs hover:shadow-lg transition-all hover:scale-[1.02]`}>
+                className={`flex-1 flex items-center justify-center gap-2 py-2.5 rounded-xl bg-gradient-to-r ${meta.gradient} text-heading text-xs hover:shadow-lg transition-all hover:scale-[1.02]`}>
                 <ExternalLink className="w-3.5 h-3.5" /> Live Demo
               </a>
             ) : (
@@ -514,7 +514,7 @@ function ProjectCard({ project, idx }: { project: typeof PROJECTS[0]; idx: numbe
                 className={`flex-1 flex items-center justify-center gap-2 py-2.5 rounded-xl border text-xs transition-all hover:scale-[1.02] ${
                   expanded
                     ? 'border-blue-500/40 bg-blue-600/10 text-blue-400'
-                    : 'border-slate-700 bg-slate-800/50 text-slate-400 hover:border-blue-500/30 hover:text-white'
+                    : 'border-surface-border bg-surface border border-surface-border text-text-muted hover:border-blue-500/30 hover:text-heading'
                 }`}>
                 <Target className="w-3.5 h-3.5" />
                 {expanded ? 'Hide Details' : 'What You\'ll Build'}
@@ -525,7 +525,7 @@ function ProjectCard({ project, idx }: { project: typeof PROJECTS[0]; idx: numbe
                 className={`px-3 py-2.5 rounded-xl border text-xs transition-all ${
                   expanded
                     ? 'border-blue-500/40 bg-blue-600/10 text-blue-400'
-                    : 'border-slate-700 bg-slate-800/50 text-slate-400 hover:border-blue-500/30 hover:text-white'
+                    : 'border-surface-border bg-surface border border-surface-border text-text-muted hover:border-blue-500/30 hover:text-heading'
                 }`}>
                 <ChevronDown className={`w-3.5 h-3.5 transition-transform ${expanded ? 'rotate-180' : ''}`} />
               </button>
@@ -546,7 +546,7 @@ function FeaturedProjectCard({ project }: { project: typeof PROJECTS[0] }) {
   const BranchIcon = meta.icon;
 
   return (
-    <div className="relative bg-slate-900/80 border border-blue-500/35 rounded-2xl overflow-hidden shadow-2xl shadow-blue-900/20 hover:shadow-blue-900/40 transition-all group mb-8">
+    <div className="relative bg-surface/80 border border-blue-500/35 rounded-2xl overflow-hidden shadow-2xl shadow-blue-900/20 hover:shadow-blue-900/40 transition-all group mb-8">
       <div className="grid md:grid-cols-5">
         {/* image */}
         <div className="md:col-span-2 relative h-52 md:h-auto overflow-hidden">
@@ -556,11 +556,11 @@ function FeaturedProjectCard({ project }: { project: typeof PROJECTS[0] }) {
           <div className={`absolute inset-0 bg-gradient-to-r ${meta.gradient} opacity-55`} />
           <div className="absolute inset-0 bg-gradient-to-r from-transparent to-slate-900/80" />
           <div className="absolute top-4 left-4">
-            <span className="text-xs px-3 py-1.5 rounded-full bg-amber-500/90 text-white">⭐ Most Popular</span>
+            <span className="text-xs px-3 py-1.5 rounded-full bg-amber-500/90 text-heading">⭐ Most Popular</span>
           </div>
           <div className="absolute bottom-4 left-4">
             <div className={`p-3 bg-gradient-to-br ${meta.gradient} rounded-xl`}>
-              <BranchIcon className="w-6 h-6 text-white" />
+              <BranchIcon className="w-6 h-6 text-heading" />
             </div>
           </div>
         </div>
@@ -571,15 +571,15 @@ function FeaturedProjectCard({ project }: { project: typeof PROJECTS[0] }) {
             <div className="flex flex-wrap items-center gap-2 mb-3">
               <span className={`text-xs px-3 py-1 rounded-full border ${meta.color}`}>{project.branch}</span>
               <DifficultyDot level={project.difficulty} />
-              <span className="text-xs text-slate-500 flex items-center gap-1"><Clock className="w-3 h-3" />{project.duration}</span>
-              <span className="text-xs text-slate-500 flex items-center gap-1"><Users className="w-3 h-3" />{project.team} members</span>
+              <span className="text-xs text-text-muted flex items-center gap-1"><Clock className="w-3 h-3" />{project.duration}</span>
+              <span className="text-xs text-text-muted flex items-center gap-1"><Users className="w-3 h-3" />{project.team} members</span>
             </div>
-            <h3 className="text-2xl text-white mb-2 leading-snug group-hover:text-blue-300 transition-colors">{project.title}</h3>
-            <p className="text-sm text-slate-400 mb-4 leading-relaxed">{project.description}</p>
+            <h3 className="text-2xl text-heading mb-2 leading-snug group-hover:text-blue-300 transition-colors">{project.title}</h3>
+            <p className="text-sm text-text-muted mb-4 leading-relaxed">{project.description}</p>
 
             <ul className="space-y-2 mb-5">
               {project.outcomes.map((o, i) => (
-                <li key={i} className="flex items-start gap-2.5 text-sm text-slate-300">
+                <li key={i} className="flex items-start gap-2.5 text-sm text-text-secondary">
                   <BadgeCheck className="w-4 h-4 text-emerald-400 mt-0.5 shrink-0" />
                   {o}
                 </li>
@@ -593,20 +593,20 @@ function FeaturedProjectCard({ project }: { project: typeof PROJECTS[0] }) {
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center justify-between gap-4 pt-5 border-t border-slate-800 mt-5">
-            <div className="flex items-center gap-4 text-xs text-slate-500">
+          <div className="flex flex-wrap items-center justify-between gap-4 pt-5 border-t border-card-border mt-5">
+            <div className="flex items-center gap-4 text-xs text-text-muted">
               <span className="flex items-center gap-1.5"><Star className="w-3.5 h-3.5 fill-amber-400 text-amber-400" />{project.stars} stars</span>
               <span className="flex items-center gap-1.5"><GitBranch className="w-3.5 h-3.5" />{project.forks} forks</span>
               {project.hasVideo && <span className="flex items-center gap-1.5"><Video className="w-3.5 h-3.5 text-red-400" />Video Guide</span>}
             </div>
             <div className="flex gap-2">
               <a href={project.github} target="_blank" rel="noopener noreferrer"
-                className="px-5 py-2.5 bg-slate-800 border border-slate-700 text-slate-300 rounded-xl text-sm hover:border-slate-500 hover:text-white transition-all flex items-center gap-2">
+                className="px-5 py-2.5 bg-surface border border-surface-border text-text-secondary rounded-xl text-sm hover:border-slate-500 hover:text-heading transition-all flex items-center gap-2">
                 <Github className="w-4 h-4" /> GitHub
               </a>
               {project.demo && (
                 <a href={project.demo} target="_blank" rel="noopener noreferrer"
-                  className={`px-5 py-2.5 bg-gradient-to-r ${meta.gradient} text-white rounded-xl text-sm hover:shadow-lg hover:shadow-blue-500/25 transition-all flex items-center gap-2`}>
+                  className={`px-5 py-2.5 bg-gradient-to-r ${meta.gradient} text-heading rounded-xl text-sm hover:shadow-lg hover:shadow-blue-500/25 transition-all flex items-center gap-2`}>
                   <ExternalLink className="w-4 h-4" /> Live Demo
                 </a>
               )}
@@ -653,7 +653,7 @@ export function ProjectsSection() {
   const isFiltered   = branch !== 'All' || difficulty !== 'All Levels' || search;
 
   return (
-    <div className="py-20 bg-gradient-to-b from-slate-950 via-slate-900 to-slate-950 relative overflow-hidden">
+    <div className="py-20 bg-page-bg theme-transition relative overflow-hidden">
 
       {/* ── background ── */}
       <div className="absolute inset-0 pointer-events-none">
@@ -672,10 +672,10 @@ export function ProjectsSection() {
             className="inline-flex items-center gap-2 px-5 py-2 bg-blue-600/10 border border-blue-500/30 text-blue-400 rounded-full text-sm mb-5 hover:bg-blue-600/20 transition-all">
             <Github className="w-4 h-4" /> Open-Source Project Repository
           </motion.a>
-          <h2 className="text-4xl sm:text-5xl text-white mb-4 bg-gradient-to-r from-blue-400 to-cyan-400 bg-clip-text text-transparent tracking-tight">
+          <h2 className="text-4xl sm:text-5xl text-heading mb-4 bg-gradient-to-r from-blue-400 to-cyan-400 bg-clip-text text-transparent tracking-tight">
             {PROJECTS.length}+ Industry-Grade Projects
           </h2>
-          <p className="text-base text-slate-400 max-w-2xl mx-auto leading-7">
+          <p className="text-base text-text-muted max-w-2xl mx-auto leading-7">
             Complete open-source projects with documentation, source code, outcome guides and video walkthroughs.
             Perfect for final-year projects, hackathons and portfolio building.
           </p>
@@ -692,9 +692,9 @@ export function ProjectsSection() {
           ] as const).map((s, i) => (
             <motion.div key={i} initial={{ opacity: 0, scale: 0.9 }} whileInView={{ opacity: 1, scale: 1 }}
               transition={{ delay: i * 0.08 }} viewport={{ once: true }} whileHover={{ y: -4 }}
-              className="bg-slate-900/70 border border-slate-800 rounded-2xl p-5 text-center hover:border-blue-500/40 hover:shadow-lg hover:shadow-blue-500/10 transition-all">
-              <div className="text-2xl text-white bg-gradient-to-r from-blue-400 to-cyan-400 bg-clip-text text-transparent mb-1">{s.value}</div>
-              <div className="text-sm text-slate-300 mb-0.5">{s.label}</div>
+              className="bg-card-bg border border-card-border rounded-2xl p-5 text-center hover:border-blue-500/40 hover:shadow-lg hover:shadow-blue-500/10 transition-all">
+              <div className="text-2xl text-heading bg-gradient-to-r from-blue-400 to-cyan-400 bg-clip-text text-transparent mb-1">{s.value}</div>
+              <div className="text-sm text-text-secondary mb-0.5">{s.label}</div>
               <div className="text-xs text-slate-600">{s.sub}</div>
             </motion.div>
           ))}
@@ -704,7 +704,7 @@ export function ProjectsSection() {
         <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
           <div className="flex items-center gap-2 mb-4">
             <Sparkles className="w-4 h-4 text-amber-400" />
-            <span className="text-sm text-slate-400">Featured Project</span>
+            <span className="text-sm text-text-muted">Featured Project</span>
           </div>
           <FeaturedProjectCard project={topProject} />
         </motion.div>
@@ -716,23 +716,23 @@ export function ProjectsSection() {
           {/* search + sort */}
           <div className="flex flex-col sm:flex-row gap-3">
             <div className="relative flex-1">
-              <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-500" />
+              <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-text-muted" />
               <input type="text" value={search} onChange={e => { setSearch(e.target.value); setPage(1); }}
                 placeholder="Search by project name, tech or branch…"
-                className="w-full pl-11 pr-4 py-3 bg-slate-800/70 border border-slate-700 rounded-xl text-slate-300 placeholder-slate-500 focus:outline-none focus:border-blue-500 focus:bg-slate-800 text-sm transition-all" />
+                className="w-full pl-11 pr-4 py-3 bg-surface/70 border border-surface-border rounded-xl text-text-secondary placeholder-slate-500 focus:outline-none focus:border-blue-500 focus:bg-surface text-sm transition-all" />
               {search && (
                 <button onClick={() => setSearch('')} className="absolute right-4 top-1/2 -translate-y-1/2">
-                  <X className="w-4 h-4 text-slate-500 hover:text-white transition-colors" />
+                  <X className="w-4 h-4 text-text-muted hover:text-heading transition-colors" />
                 </button>
               )}
             </div>
             {/* sort */}
             <div className="relative">
               <select value={sort} onChange={e => { setSort(e.target.value); setPage(1); }}
-                className="appearance-none pl-4 pr-10 py-3 bg-slate-800/70 border border-slate-700 rounded-xl text-slate-300 text-sm focus:outline-none focus:border-blue-500 transition-all">
+                className="appearance-none pl-4 pr-10 py-3 bg-surface/70 border border-surface-border rounded-xl text-text-secondary text-sm focus:outline-none focus:border-blue-500 transition-all">
                 {SORT_OPTIONS.map(o => <option key={o.value} value={o.value}>{o.label}</option>)}
               </select>
-              <ChevronDown className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-500 pointer-events-none" />
+              <ChevronDown className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-text-muted pointer-events-none" />
             </div>
           </div>
 
@@ -745,13 +745,13 @@ export function ProjectsSection() {
                 <button key={b} onClick={() => { setBranch(b); setPage(1); }}
                   className={`flex items-center gap-2 px-4 py-2 rounded-xl text-sm transition-all ${
                     branch === b
-                      ? 'bg-gradient-to-r from-blue-600 to-cyan-500 text-white shadow-lg shadow-blue-500/20'
-                      : 'bg-slate-800/70 text-slate-300 border border-slate-700 hover:border-blue-500/40 hover:text-white'
+                      ? 'bg-gradient-to-r from-blue-600 to-cyan-500 text-heading shadow-lg shadow-blue-500/20'
+                      : 'bg-surface/70 text-text-secondary border border-surface-border hover:border-blue-500/40 hover:text-heading'
                   }`}>
                   {Icon && <Icon className="w-3.5 h-3.5" />}
                   {b}
                   <span className={`text-xs px-1.5 py-0.5 rounded-full ${
-                    branch === b ? 'bg-white/20 text-white' : 'bg-slate-700 text-slate-500'
+                    branch === b ? 'bg-white/20 text-heading' : 'bg-slate-700 text-text-muted'
                   }`}>
                     {b === 'All' ? PROJECTS.length : PROJECTS.filter(p => p.branch === b).length}
                   </span>
@@ -767,21 +767,21 @@ export function ProjectsSection() {
               <button key={d} onClick={() => { setDifficulty(d); setPage(1); }}
                 className={`px-3.5 py-1.5 rounded-xl text-xs transition-all ${
                   difficulty === d
-                    ? 'bg-blue-600 text-white shadow-lg shadow-blue-500/25'
-                    : 'bg-slate-800/70 text-slate-400 border border-slate-700 hover:border-blue-500/40 hover:text-white'
+                    ? 'bg-blue-600 text-heading shadow-lg shadow-blue-500/25'
+                    : 'bg-surface/70 text-text-muted border border-surface-border hover:border-blue-500/40 hover:text-heading'
                 }`}>{d}</button>
             ))}
           </div>
 
           {/* result count + clear */}
           <div className="flex items-center justify-between">
-            <p className="text-xs text-slate-500">
+            <p className="text-xs text-text-muted">
               Showing <span className="text-blue-400">{Math.min(visible.length, filtered.length)}</span> of{' '}
               <span className="text-blue-400">{filtered.length}</span> projects
-              {search && <> for "<span className="text-white">{search}</span>"</>}
+              {search && <> for "<span className="text-heading">{search}</span>"</>}
             </p>
             {isFiltered && (
-              <button onClick={clearFilters} className="text-xs text-slate-500 hover:text-blue-400 transition-colors">
+              <button onClick={clearFilters} className="text-xs text-text-muted hover:text-blue-400 transition-colors">
                 Clear filters ×
               </button>
             )}
@@ -794,7 +794,7 @@ export function ProjectsSection() {
             <motion.div key="empty" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
               className="py-24 text-center">
               <Search className="w-14 h-14 mx-auto mb-4 text-slate-700" />
-              <p className="text-base text-slate-500 mb-2">No projects match your search.</p>
+              <p className="text-base text-text-muted mb-2">No projects match your search.</p>
               <button onClick={clearFilters} className="text-sm text-blue-400 hover:underline">Clear all filters</button>
             </motion.div>
           ) : (
@@ -813,7 +813,7 @@ export function ProjectsSection() {
             className="flex justify-center mt-10">
             <motion.button onClick={() => setPage(p => p + 1)}
               whileHover={{ scale: 1.04, y: -2 }} whileTap={{ scale: 0.97 }}
-              className="px-10 py-3.5 bg-slate-800/70 border border-slate-700 text-slate-300 rounded-xl text-sm hover:border-blue-500/40 hover:text-white hover:shadow-lg hover:shadow-blue-500/10 transition-all flex items-center gap-2">
+              className="px-10 py-3.5 bg-surface/70 border border-surface-border text-text-secondary rounded-xl text-sm hover:border-blue-500/40 hover:text-heading hover:shadow-lg hover:shadow-blue-500/10 transition-all flex items-center gap-2">
               <ChevronDown className="w-4 h-4" />
               Load More Projects ({filtered.length - visible.length} remaining)
             </motion.button>
@@ -829,12 +829,12 @@ export function ProjectsSection() {
             return (
               <motion.button key={name} onClick={() => { setBranch(name); setPage(1); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
                 whileHover={{ y: -4 }} whileTap={{ scale: 0.96 }}
-                className="bg-slate-900/60 border border-slate-800 rounded-2xl p-4 text-center hover:border-blue-500/40 hover:shadow-lg hover:shadow-blue-500/10 transition-all group">
+                className="bg-card-bg border border-card-border rounded-2xl p-4 text-center hover:border-blue-500/40 hover:shadow-lg hover:shadow-blue-500/10 transition-all group">
                 <div className={`w-10 h-10 mx-auto mb-2.5 rounded-xl bg-gradient-to-br ${meta.gradient} flex items-center justify-center group-hover:scale-110 transition-transform`}>
-                  <Icon className="w-5 h-5 text-white" />
+                  <Icon className="w-5 h-5 text-heading" />
                 </div>
-                <div className="text-sm text-white mb-0.5">{name}</div>
-                <div className="text-xs text-slate-500">{count} projects</div>
+                <div className="text-sm text-heading mb-0.5">{name}</div>
+                <div className="text-xs text-text-muted">{count} projects</div>
               </motion.button>
             );
           })}
@@ -848,15 +848,15 @@ export function ProjectsSection() {
             <div>
               <div className="flex items-center gap-2 mb-3">
                 <Award className="w-6 h-6 text-cyan-400" />
-                <h3 className="text-2xl text-white">Contribute Your Project</h3>
+                <h3 className="text-2xl text-heading">Contribute Your Project</h3>
               </div>
-              <p className="text-slate-400 max-w-lg leading-relaxed text-sm">
+              <p className="text-text-muted max-w-lg leading-relaxed text-sm">
                 Built something amazing? Share your project with the EduPulseX community!
                 Get featured, help fellow students, and showcase your skills to recruiters.
               </p>
               <div className="flex flex-wrap gap-4 mt-4">
                 {['Open-Source', 'All Branches Welcome', 'Get Featured'].map((tag, i) => (
-                  <span key={i} className="flex items-center gap-1.5 text-xs text-slate-400">
+                  <span key={i} className="flex items-center gap-1.5 text-xs text-text-muted">
                     <BadgeCheck className="w-3.5 h-3.5 text-emerald-400" />
                     {tag}
                   </span>
@@ -866,12 +866,12 @@ export function ProjectsSection() {
             <div className="flex flex-col gap-3 shrink-0">
               <motion.a href="https://github.com/EduPulseX" target="_blank" rel="noopener noreferrer"
                 whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}
-                className="px-8 py-4 bg-gradient-to-r from-blue-600 to-cyan-500 text-white rounded-xl text-sm hover:shadow-2xl hover:shadow-blue-500/30 transition-all flex items-center gap-2 justify-center">
+                className="px-8 py-4 bg-gradient-to-r from-blue-600 to-cyan-500 text-heading rounded-xl text-sm hover:shadow-2xl hover:shadow-blue-500/30 transition-all flex items-center gap-2 justify-center">
                 <Github className="w-5 h-5" /> Submit on GitHub
               </motion.a>
               <motion.a href="https://github.com/EduPulseX" target="_blank" rel="noopener noreferrer"
                 whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}
-                className="px-8 py-4 bg-slate-800/70 border border-slate-700 text-slate-300 rounded-xl text-sm hover:border-blue-500/40 hover:text-white transition-all flex items-center gap-2 justify-center">
+                className="px-8 py-4 bg-surface/70 border border-surface-border text-text-secondary rounded-xl text-sm hover:border-blue-500/40 hover:text-heading transition-all flex items-center gap-2 justify-center">
                 <TrendingUp className="w-4 h-4" /> View All on GitHub
               </motion.a>
             </div>

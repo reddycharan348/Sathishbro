@@ -95,7 +95,7 @@ export function SuccessStoriesSection() {
   const currentStory = stories[currentIndex];
 
   return (
-    <div className="py-20 bg-slate-900/50 relative overflow-hidden">
+    <div className="py-20 bg-card-bg relative overflow-hidden">
       {/* Background effects */}
       <div className="absolute inset-0">
         <div className="absolute top-1/4 left-0 w-96 h-96 bg-blue-600/10 rounded-full blur-3xl" />
@@ -113,10 +113,10 @@ export function SuccessStoriesSection() {
           <div className="inline-block px-4 py-2 bg-blue-600/10 border border-blue-500/30 text-blue-400 rounded-full text-sm mb-4">
             Real Transformations
           </div>
-          <h2 className="text-4xl sm:text-5xl text-white mb-4">
+          <h2 className="text-4xl sm:text-5xl text-heading mb-4">
             From Students to <span className="bg-gradient-to-r from-blue-400 to-cyan-400 bg-clip-text text-transparent">Industry Leaders</span>
           </h2>
-          <p className="text-lg text-slate-400 max-w-2xl mx-auto">
+          <p className="text-lg text-text-muted max-w-2xl mx-auto">
             See how EduPulseX students landed dream jobs at top companies
           </p>
         </motion.div>
@@ -139,7 +139,7 @@ export function SuccessStoriesSection() {
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.2 }}
-                  className="bg-slate-800/50 backdrop-blur-sm border border-slate-700 rounded-2xl p-6"
+                  className="bg-surface backdrop-blur-sm border border-surface-border rounded-2xl p-6"
                 >
                   <div className="flex items-center gap-3 mb-4">
                     <div className="px-3 py-1 bg-red-500/20 border border-red-500/30 text-red-400 rounded-full text-xs">
@@ -148,17 +148,17 @@ export function SuccessStoriesSection() {
                     <span className="text-2xl">{currentStory.image}</span>
                     <div>
                       <h3 className="text-white">{currentStory.name}</h3>
-                      <p className="text-xs text-slate-400">{currentStory.branch}</p>
+                      <p className="text-xs text-text-muted">{currentStory.branch}</p>
                     </div>
                   </div>
                   <div className="space-y-3">
                     <div className="flex items-start gap-2">
-                      <span className="text-slate-500 text-sm">Status:</span>
-                      <span className="text-slate-400 text-sm">{currentStory.before.status}</span>
+                      <span className="text-text-muted text-sm">Status:</span>
+                      <span className="text-text-muted text-sm">{currentStory.before.status}</span>
                     </div>
                     <div className="flex items-start gap-2">
-                      <span className="text-slate-500 text-sm">Skills:</span>
-                      <span className="text-slate-400 text-sm">{currentStory.before.skills}</span>
+                      <span className="text-text-muted text-sm">Skills:</span>
+                      <span className="text-text-muted text-sm">{currentStory.before.skills}</span>
                     </div>
                     <div className="flex items-start gap-2">
                       <span className="text-red-400 text-sm">⚠️</span>
@@ -198,7 +198,7 @@ export function SuccessStoriesSection() {
                     </div>
                     <div className="space-y-3">
                       <div>
-                        <h3 className="text-2xl text-white mb-1">{currentStory.after.position}</h3>
+                        <h3 className="text-2xl text-heading mb-1">{currentStory.after.position}</h3>
                         <div className="flex items-center gap-2 text-blue-400">
                           <Building2 className="w-4 h-4" />
                           <span>{currentStory.after.company}</span>
@@ -208,7 +208,7 @@ export function SuccessStoriesSection() {
                         <span className="text-3xl text-green-400">{currentStory.after.package}</span>
                       </div>
                       <div>
-                        <p className="text-xs text-slate-400 mb-2">New Skills Acquired:</p>
+                        <p className="text-xs text-text-muted mb-2">New Skills Acquired:</p>
                         <p className="text-sm text-white">{currentStory.after.skills}</p>
                       </div>
                       <div className="pt-3 border-t border-blue-500/30">
@@ -224,17 +224,17 @@ export function SuccessStoriesSection() {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.5 }}
-                className="bg-slate-800/50 backdrop-blur-sm border border-slate-700 rounded-2xl p-8 relative"
+                className="bg-surface backdrop-blur-sm border border-surface-border rounded-2xl p-8 relative"
               >
                 <Quote className="w-12 h-12 text-blue-600/30 mb-6" />
-                <blockquote className="text-lg text-slate-300 leading-relaxed mb-6 italic">
+                <blockquote className="text-lg text-text-secondary leading-relaxed mb-6 italic">
                   "{currentStory.testimonial}"
                 </blockquote>
                 <div className="flex items-center gap-3">
                   <span className="text-4xl">{currentStory.image}</span>
                   <div>
                     <h4 className="text-white">{currentStory.name}</h4>
-                    <p className="text-sm text-slate-400">{currentStory.branch}</p>
+                    <p className="text-sm text-text-muted">{currentStory.branch}</p>
                     <p className="text-sm text-cyan-400">{currentStory.after.position} @ {currentStory.after.company}</p>
                   </div>
                 </div>
@@ -251,7 +251,7 @@ export function SuccessStoriesSection() {
               whileHover={{ scale: 1.1 }}
               whileTap={{ scale: 0.9 }}
               onClick={prevStory}
-              className="p-3 bg-slate-800 border border-slate-700 hover:border-blue-500/50 rounded-full transition-all"
+              className="p-3 bg-surface border border-surface-border hover:border-blue-500/50 rounded-full transition-all"
             >
               <ChevronLeft className="w-5 h-5 text-white" />
             </motion.button>
@@ -275,7 +275,7 @@ export function SuccessStoriesSection() {
               whileHover={{ scale: 1.1 }}
               whileTap={{ scale: 0.9 }}
               onClick={nextStory}
-              className="p-3 bg-slate-800 border border-slate-700 hover:border-blue-500/50 rounded-full transition-all"
+              className="p-3 bg-surface border border-surface-border hover:border-blue-500/50 rounded-full transition-all"
             >
               <ChevronRight className="w-5 h-5 text-white" />
             </motion.button>
