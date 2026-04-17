@@ -1,0 +1,113 @@
+import { Briefcase, Users, TrendingUp, FileText, MessageCircle } from 'lucide-react';
+import { motion } from 'motion/react';
+
+export function CareerHubSection() {
+  const careerFeatures = [
+    {
+      icon: Briefcase,
+      title: 'Internships (Core + IT)',
+      description: '500+ active internship opportunities',
+      stat: '500+',
+    },
+    {
+      icon: TrendingUp,
+      title: 'Hybrid Roles',
+      description: 'EEE + AI, ME + Data opportunities',
+      stat: 'Trending',
+    },
+    {
+      icon: Users,
+      title: 'Skill-Based Hiring',
+      description: 'Connect directly with recruiters',
+      stat: '100+ Companies',
+    },
+    {
+      icon: FileText,
+      title: 'Resume Builder',
+      description: 'ATS-optimized templates',
+      stat: 'Pro Templates',
+    },
+    {
+      icon: MessageCircle,
+      title: 'Mock Interviews',
+      description: 'Practice with AI & mentors',
+      stat: 'AI Powered',
+    },
+  ];
+
+  const companyLogos = [
+    'Google', 'Microsoft', 'Amazon', 'TCS', 'Infosys', 'Wipro'
+  ];
+
+  return (
+    <div className="py-20 bg-gradient-to-b from-slate-900 to-slate-800">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        {/* Section header */}
+        <div className="text-center mb-16">
+          <div className="inline-block px-4 py-2 bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 rounded-full text-sm mb-4">
+            Internship & Career Hub
+          </div>
+          <h2 className="text-3xl sm:text-4xl text-white mb-4">
+            From Learning to Earning
+          </h2>
+          <p className="text-lg text-slate-400 max-w-2xl mx-auto">
+            Access exclusive internships, build your portfolio, and land your dream job.
+            Supporting both core engineering and hybrid tech roles.
+          </p>
+        </div>
+
+        {/* Career features */}
+        <div className="grid md:grid-cols-2 lg:grid-cols-5 gap-6 mb-12">
+          {careerFeatures.map((feature, index) => (
+            <motion.div
+              key={index}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ delay: index * 0.1 }}
+              viewport={{ once: true }}
+              className="bg-slate-800/50 backdrop-blur-sm border border-slate-700/50 rounded-2xl p-6 hover:shadow-2xl hover:border-emerald-500/50 transition-all text-center group"
+            >
+              <div className="inline-flex p-3 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-500 mb-4 group-hover:scale-110 transition-transform shadow-lg">
+                <feature.icon className="w-6 h-6 text-white" />
+              </div>
+              <div className="text-2xl text-white mb-2">{feature.stat}</div>
+              <h3 className="text-sm text-white mb-1">{feature.title}</h3>
+              <p className="text-xs text-slate-400">{feature.description}</p>
+            </motion.div>
+          ))}
+        </div>
+
+        {/* Hiring partners */}
+        <div className="bg-slate-800/50 backdrop-blur-sm border border-slate-700/50 rounded-2xl p-8">
+          <h3 className="text-center text-white mb-8">
+            Our Hiring Partners
+          </h3>
+          <div className="grid grid-cols-3 md:grid-cols-6 gap-8 items-center">
+            {companyLogos.map((company, index) => (
+              <div
+                key={index}
+                className="h-16 bg-slate-700/30 rounded-lg flex items-center justify-center text-slate-400 hover:bg-slate-700/50 hover:text-teal-400 transition-all"
+              >
+                {company}
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Success metrics */}
+        <div className="grid md:grid-cols-3 gap-6 mt-12">
+          {[
+            { value: '85%', label: 'Placement Rate' },
+            { value: '₹6.5 LPA', label: 'Average Package' },
+            { value: '2,000+', label: 'Students Placed' },
+          ].map((metric, index) => (
+            <div key={index} className="bg-emerald-500/10 border border-emerald-500/20 rounded-2xl p-6 text-center">
+              <div className="text-3xl text-emerald-400 mb-2">{metric.value}</div>
+              <div className="text-sm text-slate-400">{metric.label}</div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
